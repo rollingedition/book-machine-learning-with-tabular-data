@@ -1,0 +1,21 @@
+bootstrap resamples per interval: 2,000
+logistic regression (reference), within-month ROC AUC on the forward folds: 0.636 (95% interval 0.618 to 0.653; 9,249 calls)
+logistic regression (reference), within-month average precision on the forward folds: 0.245 (95% interval 0.228 to 0.268; 9,249 calls)
+logistic regression, alpha 1.0 (library default, not chosen on these calls), within-month ROC AUC on the forward folds: 0.599 (95% interval 0.581 to 0.617; 9,249 calls)
+logistic regression, alpha 1.0 (library default, not chosen on these calls), within-month average precision on the forward folds: 0.210 (95% interval 0.195 to 0.231; 9,249 calls)
+HistGradientBoostingClassifier, ordinal codes, within-month ROC AUC on the forward folds: 0.565 (95% interval 0.547 to 0.582; 9,249 calls)
+HistGradientBoostingClassifier, ordinal codes, within-month average precision on the forward folds: 0.191 (95% interval 0.177 to 0.208; 9,249 calls)
+HistGradientBoostingClassifier, ordinal codes, smaller trees (declared, not searched), within-month ROC AUC on the forward folds: 0.581 (95% interval 0.563 to 0.598; 9,249 calls)
+HistGradientBoostingClassifier, ordinal codes, smaller trees (declared, not searched), within-month average precision on the forward folds: 0.192 (95% interval 0.179 to 0.210; 9,249 calls)
+difference, logistic regression minus HistGradientBoostingClassifier, native categories: 0.090 (95% interval 0.070 to 0.110; 9,249 calls)
+verdict: established: the paired interval excludes 0
+difference, logistic regression minus LightGBM, native categories: 0.065 (95% interval 0.047 to 0.085; 9,249 calls)
+verdict: established: the paired interval excludes 0
+difference, logistic regression minus XGBoost, native categories: 0.074 (95% interval 0.056 to 0.093; 9,249 calls)
+verdict: established: the paired interval excludes 0
+difference, logistic regression minus HistGradientBoostingClassifier, ordinal codes: 0.070 (95% interval 0.053 to 0.089; 9,249 calls)
+verdict: established: the paired interval excludes 0
+difference, logistic regression minus HistGradientBoostingClassifier, ordinal codes, smaller trees (declared, not searched): 0.055 (95% interval 0.041 to 0.070; 9,249 calls)
+verdict: established: the paired interval excludes 0
+difference, logistic regression, alpha 1.0, minus HistGradientBoostingClassifier, ordinal codes, smaller trees (declared, not searched): 0.018 (95% interval 0.004 to 0.032; 9,249 calls)
+verdict: established: the paired interval excludes 0

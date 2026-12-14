@@ -1,0 +1,10 @@
+test calls: 9,249
+test base rate: 0.147
+constant ROC AUC: 0.500
+constant average precision: 0.147
+poutcome rule ROC AUC: 0.591
+poutcome rule average precision: 0.192
+logistic baseline ROC AUC: 0.551
+logistic baseline average precision: 0.192
+chapter 1 model ROC AUC: 0.584
+chapter 1 model average precision: 0.183

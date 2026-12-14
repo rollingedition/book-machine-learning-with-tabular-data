@@ -1,0 +1,7 @@
+calls in the file: 41,188
+extra copies, honest 19 plus label: 1,784
+extra copies, honest 19, label and duration: 12
+development calls: 36,939
+random 5-fold, validation calls with a copy in training: 2,662
+forward folds, calls scored: 9,249
+forward folds, validation calls with a copy in training: 0

@@ -1,0 +1,5 @@
+grid, best of 10 settings (mean search-fold ROC AUC): 0.593 at 20 fits
+grid, best of 20 settings (mean search-fold ROC AUC): 0.593 at 40 fits
+grid, best of 30 settings (mean search-fold ROC AUC): 0.593 at 60 fits
+settings scored: 30
+fits, whole search: 60

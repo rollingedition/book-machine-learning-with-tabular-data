@@ -1,0 +1,13 @@
+bootstrap resamples per interval: 2000
+tuned settings: l2_regularization=1.296, learning_rate=0.02532, max_iter=181, max_leaf_nodes=4, min_samples_leaf=106
+defaults, within-month ROC AUC on the search months: 0.538 (95% interval 0.515 to 0.562; 6,509 calls)
+tuned, within-month ROC AUC on the search months: 0.589 (95% interval 0.566 to 0.613; 6,509 calls)
+final logistic regression, within-month ROC AUC on the search months: 0.617 (95% interval 0.594 to 0.640; 6,509 calls)
+tuned minus defaults: 0.051 (95% interval 0.026 to 0.077; 6,509 calls)
+verdict: established: the paired interval excludes 0
+logistic regression, alpha 1.0 (not chosen on these calls), within-month ROC AUC on the search months: 0.602 (95% interval 0.579 to 0.626; 6,509 calls)
+tuned minus final logistic regression: -0.029 (95% interval -0.047 to -0.010; 6,509 calls)
+verdict: established: the paired interval excludes 0
+tuned minus logistic regression, alpha 1.0 (not chosen on these calls): -0.013 (95% interval -0.028 to 0.002; 6,509 calls)
+verdict: no difference that this data can show: the paired interval includes 0
+fits, whole example: 66

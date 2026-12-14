@@ -1,0 +1,18 @@
+pinned repository: jingang/TabICL
+licence: bsd-3-clause
+revision: 4dcd344ece2c00be9e831fdd35bed57b5ad83e19
+checkpoint file: tabicl-classifier-v2-20260212.ckpt, 110,368,038 bytes
+recorded run: seconds: 52.8
+recorded run: threads: 2
+recorded run: context and query calls: 3,000 and 1,000
+recorded run: CPU: Intel(R) Xeon(R) Processor @ 2.10GHz
+recording seconds: 52.8
+recording threads: 2
+recording CPU: Intel(R) Xeon(R) Processor @ 2.10GHz
+named, not run: Mitra-v2: Apache-2.0 (autogluon/mitra-classifier-2); runs through AutoGluon 1.6.3, whose pins conflict with pandas 3 and scikit-learn 1.10, and its published recipe fine-tunes on a CUDA GPU
+named, not run: TabPFN-2: Prior Labs License 1.1 (Prior-Labs/TabPFN-v2-clf, Prior-Labs/TabPFN-v2-reg); Apache-2.0 plus a paragraph requiring attribution on related websites and documentation; not on the book's list of licences; its package needs skrub below 0.11, against this book's 0.12.0
+named, not run: TabPFN-2.5: TABPFN-2.5 Non-Commercial License (Prior-Labs/tabpfn_2_5); its licence grants non-commercial and non-production use only; not on the book's list of licences
+named, not run: TabPFN-2.6: TABPFN-2.6 Non-Commercial License (Prior-Labs/tabpfn_2_6); its licence grants non-commercial and non-production use only, and its card says its outputs cannot be used for any commercial or production purpose; not on the book's list of licences
+named, not run: TabPFN-3: TABPFN-3 Non-Commercial License (Prior-Labs/tabpfn_3); its licence grants non-commercial and non-production use only, and its card says its outputs cannot be used for any commercial or production purpose; not on the book's list of licences
+named, not run: TabPFN-3.5: TABPFN-3.5 Non-Commercial License (Prior-Labs/tabpfn_3_5); its licence grants non-commercial and non-production use only; not on the book's list of licences
+named, not run: TabPFN-3.5-Fast: TABPFN-3.5 Non-Commercial License (Prior-Labs/tabpfn_3_5); its checkpoint sits in the TabPFN-3.5 repository under the same licence, which grants non-commercial and non-production use only; not on the book's list of licences

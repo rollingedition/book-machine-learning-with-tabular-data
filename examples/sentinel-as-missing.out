@@ -1,0 +1,5 @@
+calls with pdays missing after the change: 36,597
+logistic regression, pdays as a number, within-month forward ROC AUC: 0.621 (95% interval 0.603 to 0.638; 9,249 calls)
+logistic regression, pdays missing with indicator, within-month forward ROC AUC: 0.609 (95% interval 0.590 to 0.627; 9,249 calls)
+difference, as a number minus missing with indicator: 0.012 (95% interval 0.006 to 0.018; 9,249 calls)
+verdict: established: the paired interval excludes 0

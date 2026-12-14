@@ -1,0 +1,21 @@
+encoding for age: PassThrough
+encoding for campaign: PassThrough
+encoding for cons_conf_idx: PassThrough
+encoding for cons_price_idx: PassThrough
+encoding for contact: OneHotEncoder
+encoding for day_of_week: OneHotEncoder
+encoding for default: OneHotEncoder
+encoding for education: OneHotEncoder
+encoding for emp_var_rate: PassThrough
+encoding for euribor3m: PassThrough
+encoding for housing: OneHotEncoder
+encoding for job: OneHotEncoder
+encoding for loan: OneHotEncoder
+encoding for marital: OneHotEncoder
+encoding for month: OneHotEncoder
+encoding for nr_employed: PassThrough
+encoding for pdays: PassThrough
+encoding for poutcome: OneHotEncoder
+encoding for previous: PassThrough
+output columns: 60
+boosting on the vectorized June 2009 calls, ROC AUC: 0.571 (95% interval 0.527 to 0.613; 715 calls)

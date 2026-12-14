@@ -1,0 +1,32 @@
+rows: 41,188
+columns: 25
+subscribed: 4,640
+base rate, all calls: 0.113
+calls, development: 36,939
+calls, later: 4,249
+base rate, development: 0.073
+base rate, later: 0.458
+honest features: 19
+                          0
+age                      56
+job               housemaid
+marital             married
+education          basic.4y
+default                  no
+housing                  no
+loan                     no
+contact           telephone
+month                   may
+day_of_week             mon
+campaign                  1
+pdays                   999
+previous                  0
+poutcome        nonexistent
+emp_var_rate            1.1
+cons_price_idx       93.994
+cons_conf_idx         -36.4
+euribor3m             4.857
+nr_employed          5191.0
+duration                261
+subscribed                0
+call_month          2008-05

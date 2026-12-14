@@ -1,0 +1,18 @@
+fold 1 validation month: 2009-03
+fold 1 validation calls: 282
+fold 1 training calls: 27,690
+fold 1 training months: 7
+fold 2 validation month: 2009-04
+fold 2 validation calls: 2,458
+fold 2 training calls: 27,972
+fold 2 training months: 8
+fold 3 validation month: 2009-05
+fold 3 validation calls: 5,794
+fold 3 training calls: 30,430
+fold 3 training months: 9
+fold 4 validation month: 2009-06
+fold 4 validation calls: 715
+fold 4 training calls: 36,224
+fold 4 training months: 10
+grouped check calls: 36,939
+calls in a different fold from GroupKFold: 0

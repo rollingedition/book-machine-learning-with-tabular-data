@@ -1,0 +1,6 @@
+calls: 2,000
+numeric columns with fewer than 255 distinct values: age, campaign, pdays, previous, emp_var_rate, cons_price_idx, cons_conf_idx, euribor3m, nr_employed
+log loss at round 50, by hand: 0.084
+log loss at round 50, HistGradientBoostingClassifier: 0.084
+largest difference between the two probabilities: 0.000
+calls whose probabilities differ at 3 dp: 0

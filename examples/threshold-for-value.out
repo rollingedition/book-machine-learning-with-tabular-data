@@ -1,0 +1,28 @@
+threshold tuner fitted on, calls before 2009-05: 30,430
+base rate, calls the tuner was fitted on: 0.063
+May calls scored by the forward model: 5,794
+May calls between 0.100 and the value rule threshold: 5,556
+value rule, threshold: 0.125
+value rule, value (illustrative units): 274
+value rule, calls: 238
+value rule calls, mean predicted probability: 0.178
+value rule calls, observed subscription rate: 0.269
+grid best in-sample on May, threshold: 0.130
+grid best in-sample on May, value (illustrative units): 260
+grid best in-sample on May, calls: 164
+tuner fitted before May, threshold: 0.500
+tuner fitted before May, value on May (illustrative units): 0
+tuner fitted before May, calls on May: 0
+tuner fitted on May's calls by shuffled folds, threshold: 0.100
+share of 2009-03 calls called at the value rule threshold: 0.000
+share of 2009-04 calls called at the value rule threshold: 0.544
+share of 2009-05 calls called at the value rule threshold: 0.041
+share of 2009-06 calls called at the value rule threshold: 0.101
+top tenth of May, calls: 579
+top tenth of May, subscriptions found: 106
+top tenth of May, value (illustrative units): 269
+forward grid best, threshold: 0.120
+forward grid best, value (illustrative units): 1,184
+forward grid best, calls: 5,336
+forward May probability, lowest: 0.109
+forward May probability, highest: 0.209

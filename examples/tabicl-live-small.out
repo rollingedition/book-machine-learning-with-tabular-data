@@ -1,0 +1,10 @@
+context calls, development before 2009-06: 1,000
+query calls, 2009-06: 500
+query calls subscribed: 193
+TabICLv2 (live), within-month ROC AUC: 0.609 (95% interval 0.556 to 0.661; 500 calls)
+boosting make_hgb(), same context, within-month ROC AUC: 0.562 (95% interval 0.513 to 0.615; 500 calls)
+logistic regression, same context, within-month ROC AUC: 0.608 (95% interval 0.559 to 0.659; 500 calls)
+difference, TabICLv2 minus boosting on the same context: 0.047 (95% interval -0.010 to 0.099)
+verdict: tied: the paired interval includes 0
+difference, TabICLv2 minus the logistic regression on the same context: 0.001 (95% interval -0.031 to 0.030)
+verdict: tied: the paired interval includes 0

@@ -1,0 +1,39 @@
+# Chapter decide-foundation-model's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.in-context-by-hand]
+say = "The code takes 200 labelled calls from the 2008 calls as a context, standardises three numeric columns on that context, and predicts five other calls by counting the subscribed calls among their five nearest neighbours. It prints the five probabilities, and the largest difference from scikit-learn's nearest-neighbour classifier on the same calls."
+
+[examples.checkpoint-licences]
+say = "The code reads the pinned TabICLv2 checkpoint's repository, licence, file size and revision from the book's model file, and the recording's seconds, threads and processor from its manifest. It then prints one line for each named checkpoint the book does not run, with its licence and the reason it is not run. Nothing is fitted or scored here."
+
+[examples.tabicl-same-rows]
+say = "The code reads TabICLv2's recorded predictions for the first 1,000 later calls, made with a context of 3,000 development calls. It fits the logistic regression and the boosting model on the same context, and again on all development calls, scores each model within each month, and prints each ROC AUC with its interval. Then it prints the paired differences, each with its verdict."
+
+[examples.tabicl-live-small]
+say = "The code runs TabICLv2 live on a smaller context of 1,000 development calls from before June 2009, and predicts the first 500 calls of June 2009. It fits the logistic regression and the boosting model on the same context, and prints each within-month ROC AUC with its interval. Then it prints the paired differences from TabICLv2, each with its verdict."
+
+[terms]
+"TabICLv2" = "Tab I C L v2"
+"TabICL" = "Tab I C L"
+"TabPFN" = "Tab P F N"
+"RealTabPFN" = "Real Tab P F N"
+"TabArena" = "Tab Arena"
+"TALENT" = "talent"
+"ICML" = "I C M L"
+"KNeighborsClassifier" = "K neighbors classifier"
+"TabDPT" = "Tab D P T"
+"RealMLP" = "Real M L P"
+"TabM" = "Tab M"
+"jingang/TabICL" = "jingang slash Tab I C L"
+"BSD" = "B S D"
+"CC0" = "C C zero"
+"CDLA" = "C D L A"
+"AutoGluon" = "auto gluon"
+"CUDA" = "Cuda"
+"2.10GHz" = "2.10 gigahertz"
+"20260212" = "twelve February twenty twenty-six"
+
+[words]

@@ -1,0 +1,12 @@
+subscribed calls: 1,356
+other calls: 7,893
+pairs (subscribed times other): 10,702,908
+constant ROC AUC by hand: 0.500
+constant ROC AUC by library: 0.500
+poutcome rule ROC AUC by hand: 0.591
+poutcome rule ROC AUC by library: 0.591
+logistic baseline ROC AUC by hand: 0.551
+logistic baseline ROC AUC by library: 0.551
+chapter 1 model ROC AUC by hand: 0.584
+chapter 1 model ROC AUC by library: 0.584
+largest difference: 0.000

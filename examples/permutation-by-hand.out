@@ -1,0 +1,16 @@
+carried logistic regression, ROC AUC on June 2009 (715 calls, one month): 0.588
+carried logistic regression, ROC AUC on June 2009, 95% interval: 0.543 to 0.632
+carried logistic regression, rank 1, drop for pdays: 0.061
+carried logistic regression, rank 2, drop for contact: 0.025
+carried logistic regression, rank 3, drop for previous: 0.024
+carried logistic regression, rank 4, drop for poutcome: 0.008
+carried logistic regression, rank 5, drop for marital: 0.008
+carried logistic regression, largest difference from scikit-learn's permutation_importance: 0.000
+HistGradientBoostingClassifier, ROC AUC on June 2009 (715 calls, one month): 0.573
+HistGradientBoostingClassifier, ROC AUC on June 2009, 95% interval: 0.528 to 0.614
+HistGradientBoostingClassifier, rank 1, drop for euribor3m: 0.023
+HistGradientBoostingClassifier, rank 2, drop for pdays: 0.022
+HistGradientBoostingClassifier, rank 3, drop for job: 0.019
+HistGradientBoostingClassifier, rank 4, drop for contact: 0.016
+HistGradientBoostingClassifier, rank 5, drop for poutcome: 0.014
+HistGradientBoostingClassifier, largest difference from scikit-learn's permutation_importance: 0.000

@@ -1,0 +1,11 @@
+training calls: 27,690
+steps: 100
+intercept, by hand (standardised): -2.987
+intercept, LogisticRegression: -2.987
+age, by hand (standardised): -0.076
+age, LogisticRegression: -0.076
+campaign, by hand (standardised): -0.093
+campaign, LogisticRegression: -0.093
+previous, by hand (standardised): -0.050
+previous, LogisticRegression: -0.050
+largest difference between the two: 0.000

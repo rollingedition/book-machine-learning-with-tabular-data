@@ -1,0 +1,14 @@
+alpha 1.0, within-month forward ROC AUC: 0.599
+alpha 10.0, within-month forward ROC AUC: 0.603
+alpha 100.0, within-month forward ROC AUC: 0.612
+alpha 1000.0, within-month forward ROC AUC: 0.625
+alpha 10000.0, within-month forward ROC AUC: 0.636
+alpha 100000.0, within-month forward ROC AUC: 0.592
+choosing rule: the largest alpha, from 1.0 by powers of ten, before the within-month forward score falls at the next value; if it never falls, the first alpha whose paired difference from the next is not established
+chosen alpha: 10000.0
+alpha 10000.0, within-month forward ROC AUC, 95% interval: 0.618 to 0.653; 9,249 calls
+paired difference, alpha 10000.0 minus alpha 1.0, within-month forward ROC AUC: 0.037 (95% interval 0.025 to 0.048; 9,249 calls)
+verdict: established: the paired interval excludes 0
+warning from C=1.0: FutureWarning
+warning text: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead.
+largest coefficient difference, C=1.0 against alpha=1.0: 0.000

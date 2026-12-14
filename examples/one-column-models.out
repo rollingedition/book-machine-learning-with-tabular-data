@@ -1,0 +1,77 @@
+forward calls: 9,249
+age, within-month ROC AUC: 0.557
+age, within-month interval: 0.538 to 0.575
+age, turned round: 0.557
+campaign, within-month ROC AUC: 0.508
+campaign, within-month interval: 0.491 to 0.524
+campaign, turned round: 0.508
+pdays, within-month ROC AUC: 0.538
+pdays, within-month interval: 0.529 to 0.547
+pdays, turned round: 0.538
+previous, within-month ROC AUC: 0.506
+previous, within-month interval: 0.492 to 0.521
+previous, turned round: 0.506
+emp_var_rate, within-month ROC AUC: 0.500
+emp_var_rate, within-month interval: 0.500 to 0.500
+emp_var_rate, turned round: 0.500
+cons_price_idx, within-month ROC AUC: 0.500
+cons_price_idx, within-month interval: 0.500 to 0.500
+cons_price_idx, turned round: 0.500
+cons_conf_idx, within-month ROC AUC: 0.500
+cons_conf_idx, within-month interval: 0.500 to 0.500
+cons_conf_idx, turned round: 0.500
+euribor3m, within-month ROC AUC: 0.502
+euribor3m, within-month interval: 0.499 to 0.505
+euribor3m, turned round: 0.502
+nr_employed, within-month ROC AUC: 0.500
+nr_employed, within-month interval: 0.500 to 0.500
+nr_employed, turned round: 0.500
+job, within-month ROC AUC: 0.543
+job, within-month interval: 0.524 to 0.561
+job, turned round: 0.543
+marital, within-month ROC AUC: 0.526
+marital, within-month interval: 0.509 to 0.543
+marital, turned round: 0.526
+education, within-month ROC AUC: 0.531
+education, within-month interval: 0.513 to 0.549
+education, turned round: 0.531
+default, within-month ROC AUC: 0.533
+default, within-month interval: 0.523 to 0.542
+default, turned round: 0.533
+housing, within-month ROC AUC: 0.496
+housing, within-month interval: 0.479 to 0.512
+housing, turned round: 0.504
+loan, within-month ROC AUC: 0.499
+loan, within-month interval: 0.486 to 0.512
+loan, turned round: 0.501
+contact, within-month ROC AUC: 0.519
+contact, within-month interval: 0.512 to 0.525
+contact, turned round: 0.519
+month, within-month ROC AUC: 0.500
+month, within-month interval: 0.500 to 0.500
+month, turned round: 0.500
+day_of_week, within-month ROC AUC: 0.490
+day_of_week, within-month interval: 0.472 to 0.507
+day_of_week, turned round: 0.510
+poutcome, within-month ROC AUC: 0.529
+poutcome, within-month interval: 0.513 to 0.544
+poutcome, turned round: 0.529
+top five, place 1: age 0.557
+top five, place 2: job 0.543
+top five, place 3: pdays 0.538
+top five, place 4: default 0.533
+top five, place 5: education 0.531
+highest honest turned round: age 0.557
+flag at: 0.800
+honest columns flagged: none
+next-months test calls: 9,249
+contact, test calls with a level unseen in 2008: 0
+day_of_week, test calls with a level unseen in 2008: 0
+default, test calls with a level unseen in 2008: 0
+education, test calls with a level unseen in 2008: 0
+housing, test calls with a level unseen in 2008: 0
+job, test calls with a level unseen in 2008: 0
+loan, test calls with a level unseen in 2008: 0
+marital, test calls with a level unseen in 2008: 0
+month, test calls with a level unseen in 2008: 2,740
+poutcome, test calls with a level unseen in 2008: 0

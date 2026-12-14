@@ -1,0 +1,14 @@
+forward calls, pooled over the four months: 9,249
+observed rate, forward calls: 0.147
+mean predicted probability, forward calls: 0.119
+log loss, pooled forward calls: 0.430
+Brier score, pooled forward calls: 0.127
+bin 0.0 to 0.1: 922 calls; mean predicted 0.082; observed 0.374
+bin 0.1 to 0.2: 8,225 calls; mean predicted 0.122; observed 0.119
+bin 0.2 to 0.3: 102 calls; mean predicted 0.204; observed 0.324
+calls with probability below 0.1: 922
+mean predicted, probability below 0.1: 0.082
+observed rate, probability below 0.1: 0.374
+calls with probability from 0.1 to 0.2: 8,225
+mean predicted, probability from 0.1 to 0.2: 0.122
+observed rate, probability from 0.1 to 0.2: 0.119

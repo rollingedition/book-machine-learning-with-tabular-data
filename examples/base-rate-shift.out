@@ -1,0 +1,33 @@
+calls the base model trained on (2008): 27,690
+calls the calibrator was fitted on (2009-03 to 2009-06): 9,249
+observed rate, 2009-03: 0.447
+mean predicted before calibration, 2009-03: 0.049
+mean predicted after calibration, 2009-03: 0.415
+observed rate, 2009-04: 0.180
+mean predicted before calibration, 2009-04: 0.048
+mean predicted after calibration, 2009-04: 0.181
+observed rate, 2009-05: 0.090
+mean predicted before calibration, 2009-05: 0.047
+mean predicted after calibration, 2009-05: 0.121
+observed rate, 2009-06: 0.369
+mean predicted before calibration, 2009-06: 0.046
+mean predicted after calibration, 2009-06: 0.133
+later calls, count: 4,249
+later calls, base rate: 0.458
+later calls, mean predicted before calibration: 0.042
+later calls, mean predicted after calibration: 0.026
+later calls, Brier score before calibration: 0.421
+later calls, Brier score after calibration: 0.436
+later calls, within-month ROC AUC, before calibration: 0.646 (95% interval 0.629 to 0.663)
+later calls, within-month ROC AUC, after calibration: 0.558 (95% interval 0.548 to 0.569)
+later calls, within-month ROC AUC, after minus before: -0.087 (95% interval -0.102 to -0.073; established)
+later calls, within-month ROC AUC, after with ties broken by before: 0.646
+calibrator fitted range, base scores: 0.043 to 0.052
+later calls below the fitted range: 2,834
+later calls above the fitted range: 0
+calibrated value below the fitted range: 0.000
+fitting calls at the lowest step: 4
+later calls at the lowest step: 3,026
+later calls at the lowest step, subscribed share: 0.456
+later calls, distinct base probabilities: 4,177
+later calls, distinct calibrated probabilities: 14

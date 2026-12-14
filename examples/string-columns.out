@@ -1,0 +1,8 @@
+honest columns with dtype category: contact, day_of_week, default, education, housing, job, loan, marital, month, poutcome
+honest columns with dtype float64: cons_conf_idx, cons_price_idx, emp_var_rate, euribor3m, nr_employed
+honest columns with dtype int64: age, campaign, pdays, previous
+select_dtypes('object') returns: call_month
+warning from that call: Pandas4Warning
+select_dtypes('str') returns: call_month
+dtype of a column converted to text: str
+honest columns (numeric and categorical): 19

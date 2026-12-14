@@ -1,0 +1,58 @@
+test base rate: 0.147
+top 0.05 calls: 462
+top 0.05 poutcome rule subscriptions found: 211
+top 0.05 poutcome rule precision: 0.457
+top 0.05 poutcome rule lift: 3.115
+top 0.05 poutcome rule calls tied at the cut: 6,497
+top 0.05 poutcome rule subscriptions found, ties shared: 156.9
+top 0.05 poutcome rule lift, ties shared: 2.316
+top 0.05 logistic baseline subscriptions found: 122
+top 0.05 logistic baseline precision: 0.264
+top 0.05 logistic baseline lift: 1.801
+top 0.05 logistic baseline calls tied at the cut: 114
+top 0.05 logistic baseline subscriptions found, ties shared: 123.2
+top 0.05 logistic baseline lift, ties shared: 1.818
+top 0.05 chapter 1 model subscriptions found: 93
+top 0.05 chapter 1 model precision: 0.201
+top 0.05 chapter 1 model lift: 1.373
+top 0.05 chapter 1 model calls tied at the cut: 2
+top 0.05 chapter 1 model subscriptions found, ties shared: 93.0
+top 0.05 chapter 1 model lift, ties shared: 1.373
+top 0.10 calls: 925
+top 0.10 poutcome rule subscriptions found: 313
+top 0.10 poutcome rule precision: 0.338
+top 0.10 poutcome rule lift: 2.308
+top 0.10 poutcome rule calls tied at the cut: 6,497
+top 0.10 poutcome rule subscriptions found, ties shared: 229.3
+top 0.10 poutcome rule lift, ties shared: 1.691
+top 0.10 logistic baseline subscriptions found: 216
+top 0.10 logistic baseline precision: 0.234
+top 0.10 logistic baseline lift: 1.593
+top 0.10 logistic baseline calls tied at the cut: 130
+top 0.10 logistic baseline subscriptions found, ties shared: 216.4
+top 0.10 logistic baseline lift, ties shared: 1.596
+top 0.10 chapter 1 model subscriptions found: 187
+top 0.10 chapter 1 model precision: 0.202
+top 0.10 chapter 1 model lift: 1.379
+top 0.10 chapter 1 model calls tied at the cut: 1
+top 0.10 chapter 1 model subscriptions found, ties shared: 187.0
+top 0.10 chapter 1 model lift, ties shared: 1.379
+top 0.20 calls: 1,850
+top 0.20 poutcome rule subscriptions found: 431
+top 0.20 poutcome rule precision: 0.233
+top 0.20 poutcome rule lift: 1.589
+top 0.20 poutcome rule calls tied at the cut: 6,497
+top 0.20 poutcome rule subscriptions found, ties shared: 374.0
+top 0.20 poutcome rule lift, ties shared: 1.379
+top 0.20 logistic baseline subscriptions found: 392
+top 0.20 logistic baseline precision: 0.212
+top 0.20 logistic baseline lift: 1.445
+top 0.20 logistic baseline calls tied at the cut: 135
+top 0.20 logistic baseline subscriptions found, ties shared: 393.3
+top 0.20 logistic baseline lift, ties shared: 1.450
+top 0.20 chapter 1 model subscriptions found: 374
+top 0.20 chapter 1 model precision: 0.202
+top 0.20 chapter 1 model lift: 1.379
+top 0.20 chapter 1 model calls tied at the cut: 1
+top 0.20 chapter 1 model subscriptions found, ties shared: 374.0
+top 0.20 chapter 1 model lift, ties shared: 1.379

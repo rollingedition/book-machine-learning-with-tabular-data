@@ -1,0 +1,48 @@
+# Chapter find-leaks-before-ship's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.duration-leak]
+say = "The code scores the honest features, then the same features with the call's duration added, on two schemes: random folds of the development calls, scored over their out-of-fold predictions, and the forward folds, where each month is scored alone. Each score comes with its interval. The output gives the count of calls on each scheme and the module's too-good bar, then the scores and their intervals."
+
+[examples.fit-before-split]
+say = "The code builds two preparations, a per-level mean of the label and a median imputer with a scaler, and fits each twice: once on all development calls, and once inside each fold. It scores both versions on both schemes and gives the gap between them, with an interval and a verdict for each gap."
+
+[examples.duplicates-across-folds]
+say = "The code fits no model. It counts exact copies of each call, first on the honest features and the label, then with the duration added. Then it counts the validation calls that have a copy in their training rows, under random folds and under the forward folds."
+
+[examples.one-column-models]
+say = "The code scores each honest feature alone on the forward folds, within month, and prints each score as it is and turned round, with an interval. It lists the top five, then gives the flag, the columns it flags, and how many calls from March to June 2009 carry a month level the 2008 calls never had."
+
+[examples.tell-train-from-later]
+say = "The code trains a classifier to tell development calls from later calls, using only the features, and scores it on calls it did not see. Then it scores each of the 22 candidate columns alone in the same way, and prints the five highest and the place of each planted column."
+
+[examples.find-the-planted-leak]
+say = "The code runs both checks on all 22 candidate columns. It prints which columns the one-column rule flags, which the adversarial rule flags, and which planted columns either rule catches. Last, it adds each planted column to the honest features and prints the within-month forward score, with its gap and interval, each time."
+
+[terms]
+"Kapoor and Narayanan (2023)" = "Kapoor and Narayanan in twenty twenty-three"
+"planted_account_opened_30d" = "planted account opened thirty day"
+"planted_followup_code" = "planted follow up code"
+"planted_export_batch" = "planted export batch"
+"30d" = "thirty day"
+"Kaufman" = "Kaufman"
+"Rosset" = "Rosset"
+"Perlich" = "Perlich"
+"Kapoor" = "Kapoor"
+"Narayanan" = "Narayanan"
+"arXiv" = "archive"
+"fastml" = "fast M L"
+
+[words]
+
+[[tables]]
+section = "ask-when-each-column-is-known"
+starts = "| Scheme and calls | Honest features"
+say = "Two schemes, one row each, with the honest features and then the same features with duration added. Each cell gives the ROC AUC and its interval. The prose reads the two schemes one at a time."
+
+[[tables]]
+section = "checks-on-all-candidates"
+starts = "| Planted column | One-column, turned"
+say = "Three planted columns, one row each. The columns give the planted column's one-column within-month score turned round, its adversarial score alone, and the forward score of the honest features with that column added. The prose reads each of them in turn."

@@ -1,0 +1,31 @@
+fold 1 month: 2009-03
+fold 1 calls: 282
+fold 1 base rate: 0.447
+fold 1 ROC AUC: 0.542
+fold 1 interval: 0.472 to 0.608
+fold 1 interval width: 0.136
+fold 2 month: 2009-04
+fold 2 calls: 2,458
+fold 2 base rate: 0.180
+fold 2 ROC AUC: 0.566
+fold 2 interval: 0.536 to 0.594
+fold 2 interval width: 0.058
+fold 3 month: 2009-05
+fold 3 calls: 5,794
+fold 3 base rate: 0.090
+fold 3 ROC AUC: 0.534
+fold 3 interval: 0.510 to 0.558
+fold 3 interval width: 0.048
+fold 4 month: 2009-06
+fold 4 calls: 715
+fold 4 base rate: 0.369
+fold 4 ROC AUC: 0.573
+fold 4 interval: 0.528 to 0.614
+fold 4 interval width: 0.087
+spread: 0.039
+forward calls: 9,249
+forward pooled ROC AUC: 0.600
+forward within-month ROC AUC: 0.546
+forward within-month interval: 0.528 to 0.563
+month-average reference, pooled ROC AUC: 0.647
+month-average reference, within-month ROC AUC: 0.500

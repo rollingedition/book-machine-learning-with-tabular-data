@@ -1,0 +1,15 @@
+logistic baseline average precision by hand: 0.192
+logistic baseline average precision by library: 0.192
+logistic baseline log loss by hand: 0.491
+logistic baseline log loss by library: 0.491
+logistic baseline Brier score by hand: 0.135
+logistic baseline Brier score by library: 0.135
+chapter 1 model average precision by hand: 0.183
+chapter 1 model average precision by library: 0.183
+chapter 1 model log loss by hand: 0.509
+chapter 1 model log loss by library: 0.509
+chapter 1 model Brier score by hand: 0.135
+chapter 1 model Brier score by library: 0.135
+largest difference average precision: 0.000
+largest difference log loss: 0.000
+largest difference Brier score: 0.000

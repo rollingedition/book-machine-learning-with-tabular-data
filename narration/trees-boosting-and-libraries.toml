@@ -1,0 +1,57 @@
+# Chapter trees-boosting-and-libraries's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.best-first-split]
+say = "The code searches every cut of three columns, age, campaign and euribor3m, for the split with the lowest log loss, and prints the best cut in each. It then prints the chosen split and the first split of scikit-learn's tree on the same calls, and whether the two agree."
+
+[examples.depth-against-score]
+say = "The code grows trees of depth one to eight and scores each on its training calls and on the forward folds. It prints the training score and the within-month forward score with its interval for every depth, in order."
+
+[examples.forest-on-ordinal-codes]
+say = "The code scores a random forest on ordinal codes on the forward folds, and the final logistic regression on the same folds. It prints both within-month scores with their intervals, then the paired difference, logistic regression minus forest, with its interval and a verdict."
+
+[examples.boosting-by-hand]
+say = "The code boosts fifty rounds of small trees by hand on the first two thousand development calls, using only the numeric columns with fewer than 255 distinct values. It runs scikit-learn's histogram model on the same calls and settings, and prints both log losses at round fifty, the largest difference between their probabilities, and how many calls differ at three decimal places."
+
+[examples.early-stopping-rounds]
+say = "The code trains LightGBM on the 2008 calls and stops it when the log loss on the March 2009 calls stops improving. It prints the round it stopped at, then the within-month ROC AUC on April to June 2009 at that round and at round five hundred, with their intervals, and the paired difference."
+
+[examples.libraries-on-forward-folds]
+say = "The code fits three boosting libraries on the forward folds, each with the same columns, the same rounds, learning rate and number of leaves, and prints each one's within-month ROC AUC and average precision with intervals from two thousand resamples. It prints the ROC AUC of each library on each fold, the one-column rule on the same folds, the paired differences among the libraries and between the scikit-learn model and the rule, with a verdict for each, and how many calls the three libraries score alike."
+
+[examples.tree-rows-against-logistic]
+say = "The code scores the logistic regression and the tree rows on the forward folds: the scikit-learn model on ordinal codes at its default settings and at one declared smaller setting, and the three libraries on their native categories. It also scores a second logistic regression at the library's default penalty, one not chosen on these calls. It prints the within-month scores of the reference and the tree rows with their intervals, then the paired difference of logistic regression minus each tree row, with its interval and a verdict, and the paired difference of that default-penalty logistic regression minus the smaller tree setting."
+
+[examples.catboost-forward-folds]
+say = "The code fits CatBoost on the forward folds and prints each fold's ROC AUC, the within-month score with its interval, and the pooled score, which it labels as pooled. It then counts, for each validation month, the calls whose month level never occurs in that month's training calls."
+
+[examples.threads-and-repeatability]
+say = "The code fits each of the four libraries twice on the June 2009 fold, with the settings the book fixes, and says for each whether the two sets of probabilities are identical."
+
+[[tables]]
+section = "four-libraries-same-folds"
+starts = "| Library, native categories |"
+say = "A table with one row for each of three libraries, on native categories, giving its within-month ROC AUC and average precision, each with its interval. The values come from the libraries example."
+
+[[tables]]
+section = "four-libraries-same-folds"
+starts = "| Row | Within-month ROC AUC |"
+say = "A table with a reference row for the logistic regression and a row for the logistic regression at its default penalty, then five rows for the tree models: the scikit-learn model on ordinal codes at its default settings and at one declared smaller setting, and the three libraries on native categories. Each tree row gives its within-month ROC AUC, and the last column gives the paired difference, logistic regression minus that row (left empty for the second logistic regression), with its interval and verdict as printed."
+
+[[tables]]
+section = "catboost-on-fewer-rounds"
+starts = "| Library | March 2009 |"
+say = "A table with four libraries as rows and the four validation months as columns. Each cell is that library's ROC AUC on that month alone, so each cell is a single month's score. The CatBoost row is the one the unseen-month counts in the text refer to."
+
+# Readings the whole book shares. A chapter's own readings stay in its narration file.
+[terms]
+"Scikit-learn" = "scikit learn"
+"lossguide" = "loss guide"
+"make_hgb()" = "make H G B"
+"HistGradientBoostingClassifier" = "hist gradient boosting classifier"
+
+[words]
+"1.10" = "one point ten"
+"1.10.0" = "one point ten"

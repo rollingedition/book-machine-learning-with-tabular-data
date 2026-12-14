@@ -1,0 +1,24 @@
+per-level mean, forward folds, calls: 9,249
+per-level mean, forward folds, within-month ROC AUC with all rows fitted: 0.546
+per-level mean, forward folds, within-month ROC AUC with fit inside each fold: 0.543
+per-level mean, forward folds, gap (all rows minus inside): 0.003
+per-level mean, forward folds, gap interval: 0.001 to 0.006
+per-level mean, forward folds, verdict: established
+per-level mean, random folds, calls: 36,939
+per-level mean, random folds, pooled ROC AUC with all rows fitted: 0.557
+per-level mean, random folds, pooled ROC AUC with fit inside each fold: 0.555
+per-level mean, random folds, gap (all rows minus inside): 0.003
+per-level mean, random folds, gap interval: 0.001 to 0.004
+per-level mean, random folds, verdict: established
+median imputer and scaler, forward folds, calls: 9,249
+median imputer and scaler, forward folds, within-month ROC AUC with all rows fitted: 0.541
+median imputer and scaler, forward folds, within-month ROC AUC with fit inside each fold: 0.540
+median imputer and scaler, forward folds, gap (all rows minus inside): 0.001
+median imputer and scaler, forward folds, gap interval: -0.000 to 0.002
+median imputer and scaler, forward folds, verdict: no difference that this data can show
+median imputer and scaler, random folds, calls: 36,939
+median imputer and scaler, random folds, pooled ROC AUC with all rows fitted: 0.667
+median imputer and scaler, random folds, pooled ROC AUC with fit inside each fold: 0.667
+median imputer and scaler, random folds, gap (all rows minus inside): -0.000
+median imputer and scaler, random folds, gap interval: -0.001 to 0.000
+median imputer and scaler, random folds, verdict: no difference that this data can show

@@ -1,0 +1,33 @@
+bootstrap resamples per interval: 2,000
+HistGradientBoostingClassifier, within-month ROC AUC on the forward folds: 0.546 (95% interval 0.528 to 0.563; 9,249 calls)
+HistGradientBoostingClassifier, within-month average precision on the forward folds: 0.167 (95% interval 0.158 to 0.181; 9,249 calls)
+HistGradientBoostingClassifier, ROC AUC on 2009-03 alone: 0.542
+HistGradientBoostingClassifier, ROC AUC on 2009-04 alone: 0.566
+HistGradientBoostingClassifier, ROC AUC on 2009-05 alone: 0.534
+HistGradientBoostingClassifier, ROC AUC on 2009-06 alone: 0.573
+LightGBM, within-month ROC AUC on the forward folds: 0.571 (95% interval 0.552 to 0.588; 9,249 calls)
+LightGBM, within-month average precision on the forward folds: 0.180 (95% interval 0.169 to 0.195; 9,249 calls)
+LightGBM, ROC AUC on 2009-03 alone: 0.560
+LightGBM, ROC AUC on 2009-04 alone: 0.588
+LightGBM, ROC AUC on 2009-05 alone: 0.562
+LightGBM, ROC AUC on 2009-06 alone: 0.586
+XGBoost, within-month ROC AUC on the forward folds: 0.562 (95% interval 0.544 to 0.578; 9,249 calls)
+XGBoost, within-month average precision on the forward folds: 0.176 (95% interval 0.165 to 0.191; 9,249 calls)
+XGBoost, ROC AUC on 2009-03 alone: 0.576
+XGBoost, ROC AUC on 2009-04 alone: 0.556
+XGBoost, ROC AUC on 2009-05 alone: 0.561
+XGBoost, ROC AUC on 2009-06 alone: 0.587
+one-column rule (poutcome), within-month ROC AUC on the forward folds: 0.529 (95% interval 0.513 to 0.544; 9,249 calls)
+one-column rule (poutcome), ROC AUC on 2009-03 alone: 0.515
+one-column rule (poutcome), ROC AUC on 2009-04 alone: 0.590
+one-column rule (poutcome), ROC AUC on 2009-05 alone: 0.503
+one-column rule (poutcome), ROC AUC on 2009-06 alone: 0.534
+difference, HistGradientBoostingClassifier minus LightGBM: -0.025 (95% interval -0.042 to -0.008; 9,249 calls)
+verdict: established: the paired interval excludes 0
+difference, HistGradientBoostingClassifier minus XGBoost: -0.016 (95% interval -0.033 to 0.001; 9,249 calls)
+verdict: no difference that this data can show: the paired interval includes 0
+difference, LightGBM minus XGBoost: 0.009 (95% interval -0.008 to 0.026; 9,249 calls)
+verdict: no difference that this data can show: the paired interval includes 0
+difference, HistGradientBoostingClassifier minus the one-column rule: 0.017 (95% interval -0.008 to 0.040; 9,249 calls)
+verdict: no difference that this data can show: the paired interval includes 0
+calls whose three library probabilities agree at 3 dp: 0

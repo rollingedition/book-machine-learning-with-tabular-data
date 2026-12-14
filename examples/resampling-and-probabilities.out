@@ -1,0 +1,11 @@
+observed rate, forward calls: 0.147
+plain, mean predicted probability, forward calls: 0.119
+plain, within-month forward ROC AUC: 0.636 (95% interval 0.618 to 0.653; 9,249 calls)
+class_weight balanced, mean predicted probability, forward calls: 0.709
+class_weight balanced, within-month forward ROC AUC: 0.629 (95% interval 0.612 to 0.646; 9,249 calls)
+SMOTENC, sampling_strategy 0.5, mean predicted probability, forward calls: 0.527
+SMOTENC, sampling_strategy 0.5, within-month forward ROC AUC: 0.600 (95% interval 0.582 to 0.618; 9,249 calls)
+class_weight balanced minus plain: -0.0063 (95% interval -0.0129 to 0.0003; 9,249 calls)
+verdict: no difference that this data can show: the paired interval includes 0
+SMOTENC minus plain: -0.036 (95% interval -0.049 to -0.022; 9,249 calls)
+verdict: established: the paired interval excludes 0

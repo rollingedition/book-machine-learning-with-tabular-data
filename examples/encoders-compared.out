@@ -1,0 +1,8 @@
+logistic regression, one-hot columns, within-month forward ROC AUC: 0.621 (95% interval 0.603 to 0.638; 9,249 calls)
+logistic regression, ordinal codes, within-month forward ROC AUC: 0.620 (95% interval 0.602 to 0.637; 9,249 calls)
+boosting, category columns, within-month forward ROC AUC: 0.546 (95% interval 0.528 to 0.563; 9,249 calls)
+boosting, ordinal codes, within-month forward ROC AUC: 0.565 (95% interval 0.547 to 0.582; 9,249 calls)
+difference, logistic one-hot minus logistic ordinal: 0.000 (95% interval -0.008 to 0.008; 9,249 calls)
+verdict: no difference that this data can show: the paired interval includes 0
+difference, boosting category minus boosting ordinal: -0.0199 (95% interval -0.0378 to -0.0002; 9,249 calls)
+verdict: established: the paired interval excludes 0

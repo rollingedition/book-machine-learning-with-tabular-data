@@ -1,0 +1,61 @@
+# Chapter set-baselines-and-measure's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.baselines-scoreboard]
+say = "The code scores four rows on the next-months test calls: a constant, the one-column rule that reads the earlier campaign's outcome, the logistic baseline on three columns, and chapter 1's model. The output gives the size of the test set and its base rate, then ROC AUC and average precision for each row."
+
+[examples.confusion-by-hand]
+say = "The code takes the logistic baseline's probabilities and counts the calls made at two thresholds, 0.5 and 0.05: the true and false positives and negatives, precision and recall. At 0.5 no call is made, so the output prints precision as undefined."
+
+[examples.auc-by-hand]
+say = "The code counts ROC AUC from the ranks of the calls, and checks each of the four scores against the library's function. The output gives the numbers of subscribed calls, other calls and pairs, then the two values for each score and the largest difference between them."
+
+[examples.loss-by-hand]
+say = "The code computes average precision, log loss and the Brier score by hand and by the library, for the logistic baseline and for chapter 1's model. The output gives each pair of values and the largest difference for each measure."
+
+[examples.budget-curve]
+say = "The code takes the top of each score's ranking at three budgets, a twentieth, a tenth and a fifth of the test calls. For the one-column rule, the logistic baseline and chapter 1's model it gives the subscriptions found, the precision and the lift, and the number of calls tied at the cut, and, with the calls tied at the cut credited at their group's rate, the subscriptions found and the lift."
+
+[examples.score-with-interval]
+say = "The code gives chapter 1's model and the logistic baseline each a ROC AUC on the test calls, with a 95 percent bootstrap interval beside it and the count of calls. Each line holds the score, the two ends of the interval and the count."
+
+[examples.paired-against-baseline]
+say = "The code compares chapter 1's model with the logistic baseline, and with the one-column rule, on the same resampled calls. For each comparison the output gives the difference in ROC AUC, its paired interval, and a verdict: established when the interval excludes zero, and no difference that this data can show when it includes zero. Against the logistic baseline it also gives the same difference with each model resampled on its own, and the width of both intervals."
+
+[terms]
+"McNeil" = "McNeil"
+"auc" = "A U C"
+"roc_auc_by_hand" = "rock A U C by hand"
+"n1 * (n1 + 1) / 2" = "n one times the sum of n one and one, all over two"
+"n1 * n0" = "n one times n zero"
+"ROC AUC = (sum of the subscribers' numbers - n1 * (n1 + 1) / 2) / (n1 * n0)" = "rock A U C equals the sum of the subscribers' numbers, minus n one times the sum of n one and one, all over two, the whole divided by n one times n zero"
+"-(y * log(p) + (1 - y) * log(1 - p))" = "minus the sum of y times the log of p, and one minus y times the log of one minus p"
+"(p - y) ** 2" = "p minus y, squared"
+"n1" = "n one"
+"n0" = "n zero"
+"y_proba" = "y proba"
+
+[words]
+
+[[tables]]
+section = "frame-the-prediction"
+starts = "| Column | When it is known | Used here"
+say = "Four columns, each with the moment it is known and the baselines that use it. The campaign count is recorded at the row's call, and the prose leaves its meaning to chapter 4."
+
+[[tables]]
+section = "start-from-baselines"
+starts = "| Score | ROC AUC | Average precision |"
+say = "Four scores on the next-months test calls, each with its ROC AUC and its average precision: the constant, the one-column rule, the logistic baseline and chapter 1's model."
+
+[[tables]]
+section = "count-outcomes-by-hand"
+starts = "| At threshold 0.05 | Called | Not"
+say = "The four counts of the logistic baseline at a threshold of 0.05: subscribed calls called and not called, and calls that did not subscribe called and not called."
+
+[[tables]]
+section = "subscriptions-per-budget"
+starts = "| Score | Found at 0.05 | Found at 0.10"
+say = "The subscriptions each of the three call-making scores finds at the three budgets. In file order the one-column rule finds the most at every budget, and a last row gives its count with the tied calls at the cut shared at their group's rate."
+

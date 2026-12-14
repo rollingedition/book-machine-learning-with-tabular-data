@@ -1,0 +1,6 @@
+calls trained on: 27,690
+calls in the stopping set (March 2009): 282
+best round, stopped at 20 rounds without improvement: 78
+within-month ROC AUC on April to June 2009, round 78: 0.575 (95% interval 0.556 to 0.592; 8,967 calls)
+within-month ROC AUC on April to June 2009, round 500: 0.548 (95% interval 0.531 to 0.566; 8,967 calls)
+difference, round 78 minus round 500: 0.027 (95% interval 0.013 to 0.041; 8,967 calls)

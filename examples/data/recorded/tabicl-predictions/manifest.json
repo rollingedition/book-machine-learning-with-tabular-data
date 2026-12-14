@@ -1,0 +1,18 @@
+{
+ "script": "recordings/tabicl-predictions.py",
+ "model": "jingang/TabICL",
+ "model_version": "4dcd344ece2c00be9e831fdd35bed57b5ad83e19",
+ "prompt_sha256": "60f58eef52f5172c8d9851dab568ee1e963f91e784f1248ba549dffb21d88516",
+ "context_rows": 3000,
+ "query_rows": 1000,
+ "threads": 2,
+ "random_state": 0,
+ "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "context_draw": "without replacement from the development calls, drawn with the book's seed and sorted",
+ "query_rule": "the first later calls in file order",
+ "seconds": 52.8,
+ "created": "2026-12-13",
+ "outputs": [
+  "predictions.csv"
+ ]
+}

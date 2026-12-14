@@ -1,0 +1,9 @@
+context calls, 2008: 200
+subscribed in the context: 10
+query calls: 5
+query call 1, probability of subscribing: 0.200
+query call 2, probability of subscribing: 0.200
+query call 3, probability of subscribing: 0.000
+query call 4, probability of subscribing: 0.000
+query call 5, probability of subscribing: 0.000
+largest difference from scikit-learn's KNeighborsClassifier: 0.000

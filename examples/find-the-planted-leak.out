@@ -1,0 +1,65 @@
+candidate columns: 22
+forward calls: 9,249
+age, one-column within-month ROC AUC: 0.557
+age, one-column within-month turned round: 0.557
+campaign, one-column within-month ROC AUC: 0.508
+campaign, one-column within-month turned round: 0.508
+pdays, one-column within-month ROC AUC: 0.538
+pdays, one-column within-month turned round: 0.538
+previous, one-column within-month ROC AUC: 0.506
+previous, one-column within-month turned round: 0.506
+emp_var_rate, one-column within-month ROC AUC: 0.500
+emp_var_rate, one-column within-month turned round: 0.500
+cons_price_idx, one-column within-month ROC AUC: 0.500
+cons_price_idx, one-column within-month turned round: 0.500
+cons_conf_idx, one-column within-month ROC AUC: 0.500
+cons_conf_idx, one-column within-month turned round: 0.500
+euribor3m, one-column within-month ROC AUC: 0.502
+euribor3m, one-column within-month turned round: 0.502
+nr_employed, one-column within-month ROC AUC: 0.500
+nr_employed, one-column within-month turned round: 0.500
+job, one-column within-month ROC AUC: 0.543
+job, one-column within-month turned round: 0.543
+marital, one-column within-month ROC AUC: 0.526
+marital, one-column within-month turned round: 0.526
+education, one-column within-month ROC AUC: 0.531
+education, one-column within-month turned round: 0.531
+default, one-column within-month ROC AUC: 0.533
+default, one-column within-month turned round: 0.533
+housing, one-column within-month ROC AUC: 0.496
+housing, one-column within-month turned round: 0.504
+loan, one-column within-month ROC AUC: 0.499
+loan, one-column within-month turned round: 0.501
+contact, one-column within-month ROC AUC: 0.519
+contact, one-column within-month turned round: 0.519
+month, one-column within-month ROC AUC: 0.500
+month, one-column within-month turned round: 0.500
+day_of_week, one-column within-month ROC AUC: 0.490
+day_of_week, one-column within-month turned round: 0.510
+poutcome, one-column within-month ROC AUC: 0.529
+poutcome, one-column within-month turned round: 0.529
+planted_followup_code, one-column within-month ROC AUC: 0.916 (interval 0.904 to 0.927)
+planted_followup_code, one-column within-month turned round: 0.916
+planted_account_opened_30d, one-column within-month ROC AUC: 0.932 (interval 0.922 to 0.941)
+planted_account_opened_30d, one-column within-month turned round: 0.932
+planted_export_batch, one-column within-month ROC AUC: 0.503 (interval 0.498 to 0.508)
+planted_export_batch, one-column within-month turned round: 0.503
+one-column flag at: 0.800
+one-column flagged columns: planted_account_opened_30d, planted_followup_code
+adversarial flag at: 0.900
+adversarial flagged columns: cons_conf_idx, cons_price_idx, emp_var_rate, euribor3m, nr_employed, planted_export_batch
+planted_followup_code (planted), one-column adversarial ROC AUC: 0.654
+planted_account_opened_30d (planted), one-column adversarial ROC AUC: 0.664
+planted_export_batch (planted), one-column adversarial ROC AUC: 0.971
+planted columns caught by either check: planted_account_opened_30d, planted_export_batch, planted_followup_code
+honest 19, forward within-month ROC AUC: 0.546
+honest 19, forward within-month interval: 0.528 to 0.563
+honest 19 plus planted_followup_code, forward within-month ROC AUC: 0.921
+honest 19 plus planted_followup_code, gap over honest 19: 0.376
+honest 19 plus planted_followup_code, gap interval: 0.355 to 0.396
+honest 19 plus planted_account_opened_30d, forward within-month ROC AUC: 0.933
+honest 19 plus planted_account_opened_30d, gap over honest 19: 0.388
+honest 19 plus planted_account_opened_30d, gap interval: 0.368 to 0.407
+honest 19 plus planted_export_batch, forward within-month ROC AUC: 0.545
+honest 19 plus planted_export_batch, gap over honest 19: -0.000
+honest 19 plus planted_export_batch, gap interval: -0.012 to 0.013

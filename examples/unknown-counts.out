@@ -1,0 +1,15 @@
+development calls: 36,939
+unknown in contact: 0
+unknown in day_of_week: 0
+unknown in default: 8,497
+unknown in education: 1,423
+unknown in housing: 883
+unknown in job: 287
+unknown in loan: 883
+unknown in marital: 72
+unknown in month: 0
+unknown in poutcome: 0
+calls with pdays 999: 36,597
+share of calls with pdays 999: 0.991
+subscribed rate, pdays 999: 0.070 (36,597 calls)
+subscribed rate, other pdays: 0.404 (342 calls)

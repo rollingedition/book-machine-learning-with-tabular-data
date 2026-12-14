@@ -1,0 +1,16 @@
+calls: 27,690
+base log loss, no split: 0.194
+best cut of age: 35.000
+log loss after the best cut of age: 0.193
+best cut of campaign: 17.000
+log loss after the best cut of campaign: 0.193
+best cut of euribor3m: 4.866
+log loss after the best cut of euribor3m: 0.193
+chosen column: euribor3m
+chosen cut: 4.866
+log loss after the chosen cut: 0.193
+calls on the left, by hand: 12,727
+scikit-learn first split column: euribor3m
+scikit-learn threshold (midpoint of the two values around it): 4.889
+calls on the left, scikit-learn: 12,727
+same column and same left calls: yes

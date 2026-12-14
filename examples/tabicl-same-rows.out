@@ -1,0 +1,17 @@
+context calls, development: 3,000
+development calls, all: 36,939
+query calls, later: 1,000
+query calls, 2009-07: 178
+query calls, 2009-08: 770
+query calls, 2009-09: 52
+TabICLv2 (recorded), context of 3,000, within-month ROC AUC: 0.602 (95% interval 0.563 to 0.640; 1,000 calls)
+boosting make_hgb(), same context, within-month ROC AUC: 0.526 (95% interval 0.489 to 0.568; 1,000 calls)
+logistic regression, same context, within-month ROC AUC: 0.572 (95% interval 0.533 to 0.611; 1,000 calls)
+boosting make_hgb(), all development calls, within-month ROC AUC: 0.583 (95% interval 0.542 to 0.621; 1,000 calls)
+carried model (logistic regression), all development calls, within-month ROC AUC: 0.582 (95% interval 0.545 to 0.620; 1,000 calls)
+difference, TabICLv2 minus boosting on the same context: 0.075 (95% interval 0.033 to 0.115)
+verdict: established: the paired interval excludes 0
+difference, TabICLv2 minus the logistic regression on the same context: 0.030 (95% interval -0.012 to 0.070)
+verdict: tied: the paired interval includes 0
+difference, carried model on all development calls minus TabICLv2: -0.019 (95% interval -0.056 to 0.020)
+verdict: tied: the paired interval includes 0

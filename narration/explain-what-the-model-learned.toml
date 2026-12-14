@@ -1,0 +1,52 @@
+# Chapter explain-what-the-model-learned's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.permutation-by-hand]
+say = "The code fits both models on the development calls before June 2009, then shuffles each column in turn among the 715 calls of June 2009 and measures how far the score falls. It prints each model's score with nothing shuffled and its interval, its five largest drops, and how closely the drops match scikit-learn's own permutation importance."
+
+[examples.importance-later-months]
+say = "The code ranks the columns twice. The June ranking uses models fitted before that month, and the later ranking uses models fitted on all the development calls, with shuffles kept inside each month. It prints the four columns that take one value in every month, each model's score on the later calls with its interval, the top five of each ranking, and the drop of each economic column in both rankings."
+
+[examples.partial-dependence]
+say = "The code fits both models on all the development calls and averages each model's predictions at five values of age and at five values of campaign. It then follows three individual calls as age changes, and prints the gap between the log-odds of the second and third calls and the first call at each age."
+
+[examples.shap-one-call]
+say = "The code fits a numeric-only boosting model on the 2008 calls, picks the highest-scoring call among the March to June 2009 calls, and splits that call's score into a base value and one contribution per column. It prints the largest additivity error over those calls, the call's probability, the base value, the five largest contributions, and a check that the base plus all contributions equals the model's log-odds."
+
+[examples.ebm-against-boosting]
+say = "The code scores the glass-box model, the boosting model and the logistic regression on the four forward folds, each with an interval. It prints the paired difference between the glass-box model and the logistic regression with its verdict, and then the five largest terms of the glass-box model in order of importance."
+
+[[tables]]
+section = "shap-values-for-one-call"
+starts = "| Column | Contribution to the log-odds"
+say = "Five rows, one for each of the largest contributions to the call's log-odds, sorted by size. Each row gives the column's contribution and whether the column takes one value in every month. Two of the five are columns that take one value in every month."
+
+[[tables]]
+section = "permutation-importance-by-hand"
+starts = "| Logistic regression, June 2009 | Boosting model, June 2009 |"
+say = "Five rows, the largest drops of each model in order, largest first. Each cell gives the column's name and its drop in the score when that column is shuffled on June 2009. The boosting model's first column is euribor3m, and the logistic regression's first is pdays."
+
+[[tables]]
+section = "importance-on-the-later-months"
+starts = "| Economic column | Logistic regression, later calls"
+say = "Five rows, one for each economic column. Each cell gives the column's drop on the later calls for one model, with its rank in that ranking. Every drop prints as zero to three decimals, so no economic column shows a printed drop on the later calls."
+
+[[tables]]
+section = "importance-on-the-later-months"
+starts = "| Logistic regression, later calls | Boosting model, later calls |"
+say = "Five rows, the largest drops on the later calls for each model in order, largest first. Each cell gives the column's name and its drop. Both lists start with pdays and contact."
+
+[[tables]]
+section = "a-glass-box-model"
+starts = "| Term | Importance |"
+say = "Five rows, the five largest terms of the glass-box model fitted before June 2009, in order of importance. Each row gives the term's name and its importance. The first is euribor3m, then contact, month, age and day_of_week."
+
+[terms]
+"SHAP" = "shap"
+"TreeExplainer" = "tree explainer"
+"EBM" = "E B M"
+"GA2M" = "G A two M"
+
+[words]

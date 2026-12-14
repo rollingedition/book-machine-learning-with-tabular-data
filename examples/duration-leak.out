@@ -1,0 +1,13 @@
+development calls: 36,939
+forward calls: 9,249
+too-good bar for a forward score: 0.950
+random folds, honest 19, pooled ROC AUC: 0.705
+random folds, honest 19, interval: 0.694 to 0.717
+forward folds, honest 19, pooled ROC AUC, not the forward score: 0.600
+forward folds, honest 19, within-month ROC AUC: 0.546
+forward folds, honest 19, within-month interval: 0.528 to 0.563
+random folds, honest 19 plus duration, pooled ROC AUC: 0.953
+random folds, honest 19 plus duration, interval: 0.951 to 0.956
+forward folds, honest 19 plus duration, pooled ROC AUC, not the forward score: 0.794
+forward folds, honest 19 plus duration, within-month ROC AUC: 0.846
+forward folds, honest 19 plus duration, within-month interval: 0.836 to 0.856

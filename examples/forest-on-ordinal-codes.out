@@ -1,0 +1,4 @@
+random forest, within-month ROC AUC on the forward folds: 0.562 (95% interval 0.544 to 0.581; 9,249 calls)
+final logistic regression, within-month ROC AUC on the forward folds: 0.636 (95% interval 0.618 to 0.652; 9,249 calls)
+difference, logistic regression minus forest: 0.074 (95% interval 0.058 to 0.090; 9,249 calls)
+verdict: established: the paired interval excludes 0

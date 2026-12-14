@@ -1,0 +1,17 @@
+depth 1, mean ROC AUC on the training calls of the four forward folds: 0.575
+depth 1, within-month ROC AUC on the forward folds: 0.500 (95% interval 0.500 to 0.500; 9,249 calls)
+depth 2, mean ROC AUC on the training calls of the four forward folds: 0.604
+depth 2, within-month ROC AUC on the forward folds: 0.525 (95% interval 0.520 to 0.530; 9,249 calls)
+depth 3, mean ROC AUC on the training calls of the four forward folds: 0.622
+depth 3, within-month ROC AUC on the forward folds: 0.524 (95% interval 0.515 to 0.533; 9,249 calls)
+depth 4, mean ROC AUC on the training calls of the four forward folds: 0.635
+depth 4, within-month ROC AUC on the forward folds: 0.522 (95% interval 0.506 to 0.536; 9,249 calls)
+depth 5, mean ROC AUC on the training calls of the four forward folds: 0.648
+depth 5, within-month ROC AUC on the forward folds: 0.524 (95% interval 0.508 to 0.540; 9,249 calls)
+depth 6, mean ROC AUC on the training calls of the four forward folds: 0.663
+depth 6, within-month ROC AUC on the forward folds: 0.510 (95% interval 0.494 to 0.526; 9,249 calls)
+depth 7, mean ROC AUC on the training calls of the four forward folds: 0.680
+depth 7, within-month ROC AUC on the forward folds: 0.515 (95% interval 0.500 to 0.531; 9,249 calls)
+depth 8, mean ROC AUC on the training calls of the four forward folds: 0.695
+depth 8, within-month ROC AUC on the forward folds: 0.494 (95% interval 0.477 to 0.512; 9,249 calls)
+figure: figures/depth-scores.svg

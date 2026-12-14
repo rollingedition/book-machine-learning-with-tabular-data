@@ -1,0 +1,37 @@
+# Chapter validate-the-way-it-is-used's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.month-fingerprint]
+say = "The code groups the development calls by the four economic columns that hold one value per month, and checks that each combination of values belongs to one month only. The output gives the number of development months, the calls in each month, and the number of combinations, which is one for each month. The number of months that share a combination is zero."
+
+[examples.splits-by-hand]
+say = "The code prints each forward fold: the month it validates, how many calls it validates, and how many calls and months it trains on. Then it writes out the grouped folds by hand, one rule for placing whole months in five folds, and compares them with the library's splitter. The output gives the number of calls that land in a different fold, which is zero."
+
+[examples.four-ways-to-split]
+say = "The code scores the same model under four ways of splitting the development calls: random folds, grouped folds, row-order folds and forward folds. For each it prints the folds, the calls validated, the ROC AUC inside each fold averaged by calls, and the range of fold scores. For row-order folds it prints the month in which each cut falls. For forward folds it prints the interval, then the pooled ROC AUC, which is not the forward score."
+
+[examples.fold-spread]
+say = "The code prints each forward fold's month, its calls, its base rate, its ROC AUC and its interval, and then the spread: the highest fold score minus the lowest. The output shows the March interval as the widest, because March has the fewest calls. Then, over all the forward calls, it prints the pooled ROC AUC, the within-month ROC AUC with its interval, and a reference that gives each call its month's average prediction: {{out:fold-spread:month-average reference, pooled ROC AUC}} pooled and {{out:fold-spread:month-average reference, within-month ROC AUC}} within a month."
+
+[examples.schemes-against-later-months]
+say = "The code fits one model on all the development calls and scores it once on the later calls, within each month and pooled, with intervals and the later base rate. Then it prints each scheme's within-fold ROC AUC and its gap from the later score, and draws the schemes as points against the later score as a dashed line. The gaps are taken from unrounded scores, so a gap can differ by a thousandth from the difference of the two printed scores."
+
+[[tables]]
+section = "four-schemes-on-development"
+starts = "| Scheme | Folds | Calls validated | Within-fold ROC AUC |"
+say = "The table gives, for each of the four schemes, the folds, the calls validated, the within-fold ROC AUC and the range of fold ROC AUCs. The forward row's within-fold ROC AUC is the forward score."
+
+[[tables]]
+section = "folds-and-spread"
+starts = "| Validation month | Calls | Base rate"
+say = "The table gives each forward fold's validation month, its calls, its base rate, its ROC AUC and its interval. The intervals narrow as the calls grow."
+
+[terms]
+"StratifiedKFold" = "Stratified K Fold"
+"GroupKFold" = "Group K Fold"
+"TimeSeriesSplit" = "Time Series Split"
+"AUCs" = "A U Cs"
+
+[words]

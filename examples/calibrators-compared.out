@@ -1,0 +1,43 @@
+calls the base model trained on (2008): 27,690
+calls the choice calibrators were fitted on, 2009-03 and 2009-04: 2,740
+calls the choice was made on, 2009-05: 5,794
+base rate, 2009-05: 0.090
+calls the reported calibrators were fitted on, 2009-03 to 2009-05: 8,534
+calls reported, 2009-06: 715
+base rate, 2009-06: 0.369
+uncalibrated, Brier score, 2009-05: 0.084
+uncalibrated, log loss, 2009-05: 0.319
+uncalibrated, mean predicted probability, 2009-05: 0.047
+sigmoid, Brier score, 2009-05: 0.083
+sigmoid, log loss, 2009-05: 0.305
+sigmoid, mean predicted probability, 2009-05: 0.131
+sigmoid minus uncalibrated, paired Brier difference, 2009-05: -0.001 (95% interval -0.003 to 0.001; no difference that this data can show)
+isotonic, Brier score, 2009-05: 0.082
+isotonic, log loss, 2009-05: 0.311
+isotonic, mean predicted probability, 2009-05: 0.114
+isotonic minus uncalibrated, paired Brier difference, 2009-05: -0.002 (95% interval -0.004 to -0.000; established)
+temperature, Brier score, 2009-05: 0.095
+temperature, log loss, 2009-05: 0.352
+temperature, mean predicted probability, 2009-05: 0.205
+temperature minus uncalibrated, paired Brier difference, 2009-05: 0.011 (95% interval 0.009 to 0.014; established)
+ranked by Brier score, 2009-05: isotonic < sigmoid < uncalibrated < temperature
+isotonic minus sigmoid, paired Brier difference, 2009-05: -0.001 (95% interval -0.002 to -0.001; established)
+chosen by the choice rule, on 2009-05: isotonic
+uncalibrated, Brier score, 2009-06: 0.337
+uncalibrated, log loss, 2009-06: 1.161
+uncalibrated, mean predicted probability, 2009-06: 0.046
+sigmoid, Brier score, 2009-06: 0.311
+sigmoid, log loss, 2009-06: 1.033
+sigmoid, mean predicted probability, 2009-06: 0.076
+sigmoid minus uncalibrated, paired Brier difference, 2009-06: -0.026 (95% interval -0.032 to -0.019; established)
+isotonic, Brier score, 2009-06: 0.302
+isotonic, log loss, 2009-06: 1.432
+isotonic, mean predicted probability, 2009-06: 0.094
+isotonic minus uncalibrated, paired Brier difference, 2009-06: -0.035 (95% interval -0.045 to -0.025; established)
+temperature, Brier score, 2009-06: 0.292
+temperature, log loss, 2009-06: 0.849
+temperature, mean predicted probability, 2009-06: 0.126
+temperature minus uncalibrated, paired Brier difference, 2009-06: -0.045 (95% interval -0.051 to -0.039; established)
+ranked by Brier score, 2009-06: temperature < isotonic < sigmoid < uncalibrated
+chosen method, reported on 2009-06, Brier score: 0.302
+figure: figures/reliability-before-after.svg

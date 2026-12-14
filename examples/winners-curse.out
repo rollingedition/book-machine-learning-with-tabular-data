@@ -1,0 +1,30 @@
+bootstrap resamples per interval: 2000
+best trial, counted from 1: 4
+best trial was a random startup trial: yes
+best TPE-proposed score (trials 11 to 30, counted from 1): 0.591
+winner settings: l2_regularization=1.296, learning_rate=0.02532, max_iter=181, max_leaf_nodes=4, min_samples_leaf=106
+winner, mean search-fold ROC AUC: 0.594
+defaults, mean search-fold ROC AUC: 0.553
+winner, search minus unused months: 0.033
+defaults, search minus unused months: -0.001
+curse measure, winner's gap minus defaults' gap: 0.034 (95% interval -0.013 to 0.079; resampled within each month)
+scope of the curse interval: one search with one seed; the calls are resampled, the search is not
+winner, unused months 2009-03 and 2009-04, within-month ROC AUC: 0.564 (95% interval 0.537 to 0.589; 2,740 calls)
+defaults, same months, within-month ROC AUC: 0.563 (95% interval 0.536 to 0.589; 2,740 calls)
+final logistic regression, same months, within-month ROC AUC: 0.680 (95% interval 0.654 to 0.704; 2,740 calls)
+logistic regression, alpha 1.0 (not chosen on these calls), same months, within-month ROC AUC: 0.592 (95% interval 0.566 to 0.619; 2,740 calls)
+winner minus final logistic regression, unused months: -0.116 (95% interval -0.144 to -0.088; 2,740 calls)
+verdict: established: the paired interval excludes 0
+winner minus logistic regression, alpha 1.0 (not chosen on these calls), unused months: -0.028 (95% interval -0.049 to -0.008; 2,740 calls)
+verdict: established: the paired interval excludes 0
+carry-forward rule: boosting is carried only if the winner beats the logistic regression by an established paired difference on the unused months; a tie carries the logistic regression
+carried model: final logistic regression
+note on the logistic penalty: FINAL_ALPHA was chosen on calls that include the unused months, so the logistic regression is not unselected on them
+later calls, winner refitted on all development calls (not like-for-like with the search means): 0.655 (95% interval 0.640 to 0.673; 4,249 calls)
+later calls, final logistic regression refitted on all development calls: 0.666 (95% interval 0.650 to 0.683; 4,249 calls)
+later calls, logistic regression, alpha 1.0 (not chosen on these calls), refitted on all development calls: 0.671 (95% interval 0.656 to 0.688; 4,249 calls)
+later calls, winner minus final logistic regression: -0.010 (95% interval -0.023 to 0.002; 4,249 calls)
+verdict: no difference that this data can show: the paired interval includes 0
+later calls, winner minus logistic regression, alpha 1.0 (not chosen on these calls): -0.016 (95% interval -0.026 to -0.006; 4,249 calls)
+verdict: established: the paired interval excludes 0
+fits, whole example: 73

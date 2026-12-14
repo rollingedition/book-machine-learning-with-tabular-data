@@ -1,0 +1,33 @@
+# Chapter rank-next-months-calls's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.load-calls]
+say = "The code loads the calls and counts them: the rows and columns, the subscribed calls, the base rate over every call, and the development and later periods with their base rates. Then it prints the first call as one column-by-column list, with the three planted columns left out."
+
+[examples.rebuild-months]
+say = "The code rebuilds each call's year from its position in the file, and checks the rebuilt months against four economic indicators. The output counts the months, gives the first and last month, and counts the distinct combinations of indicator values, and how many months hold one combination or share one."
+
+[examples.first-model-next-months]
+say = "The code trains the model on the 2008 calls and scores it on the test calls from March to June 2009, beside a constant score that is the same for every call. The output gives the size of each set, the base rate on the test calls, the number of test calls in months that the 2008 calls never show, and the ROC AUC and average precision of the constant score and of the model."
+
+[examples.top-tenth-calls]
+say = "The code ranks the test calls by the model's probability and takes the top tenth of the list. The output gives the calls made, the subscriptions they find, their precision, the base rate of the same calls, and the ratio between the two. The ratio is taken from unrounded rates, so it can differ from the printed precision divided by the base rate."
+
+[examples.rough-gains-curve]
+say = "The code walks down the ranked test calls, adds up the subscriptions found as it goes, and draws the result against random calling. The output gives the number of calls in the top tenth and the share of subscriptions that they find."
+
+[examples.predicted-against-observed]
+say = "The code averages the model's predicted probabilities over the test calls, and compares that mean with the rate of subscriptions observed on the same calls. The output gives the two rates."
+
+[terms]
+"from lib import settings" = "an import of the book's settings module"
+"UCI" = "U C I"
+"CC" = "C C"
+"BY" = "B Y"
+"ROC" = "rock"
+"AUC" = "A U C"
+"doi:10.1016/j.dss.2014.03.001" = "the paper's D O I"
+
+[words]

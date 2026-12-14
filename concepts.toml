@@ -1,0 +1,687 @@
+# The terms this book defines, each quoted from its own section (writing standards W-77 to W-80).
+
+context = "supervised-learning"                # the context of every concept below that names none of its own
+
+# Defined by this book. Feature and leakage agree with Time Series Forecasting at the same addresses.
+
+[[concepts]]
+id = "label"
+term = "label"
+context = "supervised-learning"
+definition = "The label is the outcome the model learns to predict; here, whether the client subscribed."
+section = "look-at-the-calls"
+
+[concepts.relations]
+same-as = ["https://rollingedition.com/concepts/feature-engineering/target"]
+
+[[concepts]]
+id = "supervised-learning"
+term = "supervised learning"
+context = "supervised-learning"
+definition = "Supervised learning fits a model to rows whose outcome is known, so that it can predict the outcome of rows where it is not."
+section = "look-at-the-calls"
+
+[[concepts]]
+id = "classification"
+term = "classification"
+context = "supervised-learning"
+definition = "a kind of supervised learning whose label is one of a fixed set of classes"
+section = "look-at-the-calls"
+
+[concepts.relations]
+broader = ["supervised-learning/supervised-learning"]
+
+[[concepts]]
+id = "base-rate"
+term = "base rate"
+context = "supervised-learning"
+definition = "The base rate is the share of calls in a named set whose client subscribed."
+section = "look-at-the-calls"
+
+[[concepts]]
+id = "baseline"
+term = "baseline"
+context = "supervised-learning"
+definition = "A baseline is a rule or a simple model, scored on the same calls, that a model must beat to be worth its cost."
+section = "start-from-baselines"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/time-series-forecasting/baseline"]
+
+[[concepts]]
+id = "feature"
+term = "feature"
+context = "feature-engineering"
+aliases = ["features"]
+definition = "A feature is a column the model may read when it makes a prediction."
+section = "look-at-the-calls"
+agrees = [{ book = "time-series-forecasting", definition = "the features: the readings and facts the model may use for the row's hour." }]
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/search-and-recommendation/feature"]
+
+[[concepts]]
+id = "prediction-time"
+term = "prediction time"
+context = "feature-engineering"
+definition = "the moment of prediction is when the team picks whom to call, before the call is placed, and only what is known then may be a feature."
+section = "frame-the-prediction"
+
+[concepts.relations]
+prerequisite-of = ["model-evaluation/leakage"]
+
+[[concepts]]
+id = "logistic-regression"
+term = "logistic regression"
+context = "supervised-learning"
+definition = "Logistic regression scores a call by a weighted sum of its columns and turns the sum into a probability with the logistic function."
+section = "a-linear-model-you-can-read"
+example = "logistic-by-hand"
+
+[[concepts]]
+id = "gradient-descent"
+term = "gradient descent"
+context = "supervised-learning"
+definition = "Gradient descent improves the weights in small steps against the slope of the loss."
+section = "a-linear-model-you-can-read"
+example = "logistic-by-hand"
+
+[concepts.relations]
+same-as = ["https://rollingedition.com/concepts/deep-learning/gradient-descent"]
+
+[[concepts]]
+id = "odds-ratio"
+term = "odds ratio"
+context = "supervised-learning"
+aliases = ["odds ratios"]
+definition = "An odds ratio is the factor by which the odds of subscribing change when one column rises by one unit and the others stay fixed."
+section = "read-odds-ratios"
+example = "odds-ratios"
+
+[[concepts]]
+id = "regularisation"
+term = "regularisation"
+context = "supervised-learning"
+aliases = ["regularization"]
+definition = "Regularisation adds a penalty on the size of the weights, set by `alpha`, so the model keeps a weight large only when the data pays for it."
+section = "regularisation-and-scaling"
+applies_to = ["scikit-learn"]
+example = "alpha-path"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/artificial-intelligence/regularization"]
+
+[[concepts]]
+id = "one-hot-encoding"
+term = "one-hot encoding"
+context = "feature-engineering"
+aliases = ["one-hot"]
+definition = "One-hot encoding turns a categorical column into one 0-or-1 column per level."
+section = "encodings-for-each-model"
+example = "encoders-compared"
+
+[concepts.relations]
+same-as = ["https://rollingedition.com/concepts/natural-language-processing/one-hot-encoding"]
+
+[[concepts]]
+id = "ordinal-encoding"
+term = "ordinal encoding"
+context = "feature-engineering"
+definition = "Ordinal encoding replaces each level by an integer code."
+section = "encodings-for-each-model"
+
+[[concepts]]
+id = "categorical-column"
+term = "categorical column"
+context = "feature-engineering"
+definition = "A categorical column holds labels from a fixed set, such as a job title, rather than quantities."
+section = "look-at-the-calls"
+
+[[concepts]]
+id = "missing-value"
+term = "missing value"
+context = "feature-engineering"
+definition = "A missing value is a cell in which nothing was recorded."
+section = "unknown-and-the-sentinel"
+example = "sentinel-as-missing"
+
+[[concepts]]
+id = "sentinel-value"
+term = "sentinel value"
+context = "feature-engineering"
+definition = "A sentinel value is an ordinary-looking value that stands for something else, such as 999 for never contacted."
+section = "unknown-and-the-sentinel"
+example = "sentinel-as-missing"
+
+[[concepts]]
+id = "spline"
+term = "spline"
+context = "feature-engineering"
+definition = "A spline lets one column bend: it cuts the column's range at knots and joins smooth pieces between them."
+section = "age-without-a-straight-line"
+example = "age-spline"
+
+[[concepts]]
+id = "target-encoding"
+term = "target encoding"
+context = "feature-engineering"
+definition = "Target encoding replaces each level by the label's mean among training rows with that level, cross-fitted so that a row's own label never enters its code."
+section = "cross-fitted-target-encoding"
+example = "target-encode-by-hand"
+applies_to = ["scikit-learn"]
+
+[[concepts]]
+id = "pipeline"
+term = "pipeline"
+context = "feature-engineering"
+definition = "A pipeline chains preparation steps and a model, so that every step is fitted on each split's training rows only."
+section = "fit-on-training-rows-only"
+example = "fit-before-split"
+applies_to = ["scikit-learn"]
+
+[[concepts]]
+id = "decision-tree"
+term = "decision tree"
+context = "supervised-learning"
+definition = "A decision tree predicts by asking a sequence of questions, each about one column, and each a split of the rows at one cut."
+section = "one-split-by-hand"
+example = "best-first-split"
+
+[[concepts]]
+id = "overfitting"
+term = "overfitting"
+context = "supervised-learning"
+definition = "Overfitting is fitting the training rows so closely, noise included, that the score on new rows falls."
+section = "grow-a-tree-and-overfit"
+example = "depth-against-score"
+
+[concepts.relations]
+same-as = ["https://rollingedition.com/concepts/artificial-intelligence/overfitting"]
+
+[[concepts]]
+id = "random-forest"
+term = "random forest"
+context = "supervised-learning"
+definition = "A random forest averages many trees, each grown on a bootstrap sample of the rows with a random subset of columns tried at each split."
+section = "forests-and-native-categories"
+example = "forest-on-ordinal-codes"
+
+[[concepts]]
+id = "learning-rate"
+term = "learning rate"
+context = "supervised-learning"
+definition = "The learning rate scales each new tree's contribution to the model, so a small rate takes small steps and needs more trees to reach the same fit."
+section = "boosting-from-scratch"
+example = "boosting-by-hand"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/deep-learning/step-size"]
+broader = ["supervised-learning/hyperparameter"]
+
+[[concepts]]
+id = "gradient-boosting"
+term = "gradient boosting"
+context = "supervised-learning"
+definition = "Gradient boosting corrects a flat prediction by adding small trees one after another, each fitted to the gradient of the loss of the model so far."
+section = "boosting-from-scratch"
+example = "boosting-by-hand"
+
+[concepts.relations]
+same-as = ["https://rollingedition.com/concepts/search-and-recommendation/gradient-boosted-trees"]
+
+[[concepts]]
+id = "histogram-binning"
+term = "histogram binning"
+context = "supervised-learning"
+definition = "Histogram binning sorts a column's values into at most 255 bins before the trees search for cuts"
+section = "boosting-from-scratch"
+example = "boosting-by-hand"
+applies_to = ["scikit-learn"]
+
+[[concepts]]
+id = "early-stopping"
+term = "early stopping"
+context = "supervised-learning"
+definition = "Early stopping ends boosting at the round where the score on a set aside for it stopped improving."
+section = "stop-boosting-on-a-forward-fold"
+example = "early-stopping-rounds"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/deep-learning/early-stopping"]
+same-as = ["https://rollingedition.com/concepts/search-and-recommendation/early-stopping"]
+
+[[concepts]]
+id = "hyperparameter"
+term = "hyperparameter"
+context = "supervised-learning"
+definition = "A hyperparameter is a setting chosen before fitting, such as the learning rate, that the fit itself does not learn."
+section = "settings-that-matter"
+
+[[concepts]]
+id = "in-context-learning"
+term = "in-context learning"
+context = "supervised-learning"
+definition = "In-context learning predicts a row from a context of labelled rows given at prediction time, with no training on them."
+section = "learning-from-a-context"
+example = "in-context-by-hand"
+
+[concepts.relations]
+prerequisite-of = ["supervised-learning/tabular-foundation-model"]
+
+[[concepts]]
+id = "context-size"
+term = "context size"
+context = "supervised-learning"
+definition = "The context size is the number of labelled rows that the model reads with each prediction"
+section = "learning-from-a-context"
+
+[[concepts]]
+id = "tabular-foundation-model"
+term = "tabular foundation model"
+context = "supervised-learning"
+definition = "A tabular foundation model is pretrained on many tables, often synthetic, and predicts on a new table by in-context learning."
+section = "learning-from-a-context"
+example = "tabicl-same-rows"
+
+[[concepts]]
+id = "class-imbalance"
+term = "class imbalance"
+context = "supervised-learning"
+definition = "Class imbalance is a label whose classes are far from equal in number."
+section = "imbalance-and-resampling"
+example = "resampling-and-probabilities"
+
+[[concepts]]
+id = "class-weights"
+term = "class weights"
+context = "supervised-learning"
+definition = "Class weights tell the fit to count each subscriber more heavily in the loss."
+section = "imbalance-and-resampling"
+example = "resampling-and-probabilities"
+
+[[concepts]]
+id = "smotenc"
+term = "SMOTENC"
+context = "supervised-learning"
+definition = "SMOTENC, from imbalanced-learn, creates synthetic subscribers, the idea that Chawla and colleagues (2002) introduced for SMOTE, and it handles numeric and categorical columns together."
+section = "imbalance-and-resampling"
+example = "resampling-and-probabilities"
+applies_to = ["imbalanced-learn"]
+
+[[concepts]]
+id = "permutation-importance"
+term = "permutation importance"
+context = "supervised-learning"
+definition = "Permutation importance is the drop in a score when one column's values are shuffled across the scored calls."
+section = "permutation-importance-by-hand"
+example = "permutation-by-hand"
+
+[[concepts]]
+id = "partial-dependence"
+term = "partial dependence"
+context = "supervised-learning"
+definition = "Partial dependence is the model's average prediction as one column is set to each value in turn for every call."
+section = "partial-dependence-curves"
+example = "partial-dependence"
+
+[[concepts]]
+id = "shap-value"
+term = "SHAP value"
+context = "supervised-learning"
+aliases = ["SHAP values"]
+definition = "A call's SHAP values split its score, on the log-odds scale, into one contribution per column that add up, with a base value, to the score; each contribution is the column's average change to the score as it joins the other columns, over every order in which they could join."
+section = "shap-values-for-one-call"
+example = "shap-one-call"
+applies_to = ["shap"]
+
+[[concepts]]
+id = "glass-box-model"
+term = "glass-box model"
+context = "supervised-learning"
+definition = "A glass-box model is one that a person can read directly, from the model itself."
+section = "a-glass-box-model"
+example = "ebm-against-boosting"
+
+[[concepts]]
+id = "precision"
+term = "precision"
+context = "model-evaluation"
+definition = "precision is the share of the calls made whose client subscribed."
+section = "call-the-top-tenth"
+example = "confusion-by-hand"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/data-governance/precision"]
+computed-from = ["model-evaluation/confusion-matrix"]
+
+[[concepts]]
+id = "recall"
+term = "recall"
+context = "model-evaluation"
+definition = "Recall is the share of all subscriptions in the scored set that the calls made found."
+section = "count-outcomes-by-hand"
+example = "confusion-by-hand"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/data-governance/recall"]
+computed-from = ["model-evaluation/confusion-matrix"]
+
+[[concepts]]
+id = "confusion-matrix"
+term = "confusion matrix"
+context = "model-evaluation"
+definition = "A confusion matrix counts the calls in each pairing of what the model decided and what happened."
+section = "count-outcomes-by-hand"
+example = "confusion-by-hand"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/search-and-recommendation/confusion-matrix"]
+
+[[concepts]]
+id = "roc-auc"
+term = "ROC AUC"
+context = "model-evaluation"
+definition = "ROC AUC is the chance that a randomly chosen subscriber scores above a randomly chosen non-subscriber, with a tie counting half."
+section = "rank-with-roc-auc"
+example = "auc-by-hand"
+
+[[concepts]]
+id = "average-precision"
+term = "average precision"
+context = "model-evaluation"
+definition = "Average precision goes down the list and, at each subscriber it reaches, takes the share of subscribers among the calls so far, then averages those shares over the subscribers; calls that share a score are reached together."
+section = "rank-with-roc-auc"
+example = "loss-by-hand"
+applies_to = ["scikit-learn"]
+
+[concepts.relations]
+contrasts-with = ["model-evaluation/roc-auc"]
+
+[[concepts]]
+id = "log-loss"
+term = "log loss"
+context = "model-evaluation"
+definition = "Log loss is the mean, over calls, of the negative log of the probability the model gave to what happened."
+section = "precision-log-loss-brier"
+example = "loss-by-hand"
+
+[[concepts]]
+id = "brier-score"
+term = "Brier score"
+context = "model-evaluation"
+definition = "The Brier score is the mean squared difference between the predicted probability and the outcome, 0 or 1."
+section = "precision-log-loss-brier"
+example = "loss-by-hand"
+
+[[concepts]]
+id = "call-budget"
+term = "call budget"
+context = "model-evaluation"
+definition = "A call budget is the share of calls the team will make, taken from the top of the ranking."
+section = "subscriptions-per-budget"
+example = "budget-curve"
+
+[[concepts]]
+id = "lift"
+term = "lift"
+context = "model-evaluation"
+definition = "Lift at a budget is the precision of the calls made divided by the base rate of the same set"
+section = "subscriptions-per-budget"
+example = "budget-curve"
+
+[concepts.relations]
+computed-from = ["model-evaluation/precision", "supervised-learning/base-rate"]
+
+[[concepts]]
+id = "gains-curve"
+term = "gains curve"
+context = "model-evaluation"
+definition = "A gains curve plots, against the share of the list called from the top, the share of all subscriptions found by that point"
+section = "gains-against-random"
+example = "rough-gains-curve"
+
+[[concepts]]
+id = "bootstrap-interval"
+term = "bootstrap interval"
+context = "model-evaluation"
+definition = "A bootstrap interval resamples the scored calls with replacement 2,000 times, recomputes the score each time, and keeps the middle 95% of the results."
+section = "a-score-with-an-interval"
+example = "score-with-interval"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/search-and-recommendation/bootstrap"]
+
+[[concepts]]
+id = "paired-comparison"
+term = "paired comparison"
+context = "model-evaluation"
+definition = "A paired comparison scores two models on the same resampled calls and takes their difference within each resample, so the interval is for the difference itself."
+section = "compare-on-the-same-calls"
+example = "paired-against-baseline"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/artificial-intelligence/paired-comparison", "https://rollingedition.com/concepts/llm-observability/paired-comparison"]
+
+[[concepts]]
+id = "cross-validation"
+term = "cross-validation"
+context = "model-evaluation"
+definition = "Cross-validation scores a model on several splits of the same calls, scoring each validated call in exactly one split, and reads the scores together."
+section = "random-folds"
+example = "four-ways-to-split"
+
+[concepts.relations]
+same-as = ["https://rollingedition.com/concepts/search-and-recommendation/cross-validation"]
+
+[[concepts]]
+id = "training-set"
+term = "training set"
+context = "model-evaluation"
+definition = "A training set is the rows a model learns from."
+section = "random-folds"
+example = "four-ways-to-split"
+
+[[concepts]]
+id = "validation-set"
+term = "validation set"
+context = "model-evaluation"
+definition = "A validation set is the rows that a model is scored on to check it."
+section = "random-folds"
+example = "four-ways-to-split"
+
+[[concepts]]
+id = "held-out-set"
+term = "held-out set"
+context = "model-evaluation"
+definition = "A held-out set is kept out of every choice and scored only to report a result"
+section = "score-the-next-months"
+example = "first-model-next-months"
+
+[concepts.relations]
+same-as = ["https://rollingedition.com/concepts/llm-evaluation/held-out", "https://rollingedition.com/concepts/document-parsing/held-out-set"]
+
+[[concepts]]
+id = "stratified-folds"
+term = "stratified folds"
+context = "model-evaluation"
+aliases = ["stratified"]
+definition = "Stratified means each fold keeps the share of subscribers close to the whole's"
+section = "random-folds"
+example = "four-ways-to-split"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/artificial-intelligence/stratified-split"]
+
+[[concepts]]
+id = "distribution-shift"
+term = "distribution shift"
+context = "model-evaluation"
+definition = "Distribution shift is a change between the rows a model learns from and the rows it is used on, in how the columns or the outcome are spread, or how the outcome depends on the columns."
+section = "why-months-leak"
+example = "month-fingerprint"
+
+[[concepts]]
+id = "forward-folds"
+term = "forward folds"
+context = "model-evaluation"
+definition = "Forward folds validate each month on a model trained only on the months before it."
+section = "forward-folds-by-month"
+example = "splits-by-hand"
+
+[[concepts]]
+id = "within-month-roc-auc"
+term = "within-month ROC AUC"
+context = "model-evaluation"
+definition = "The within-month ROC AUC scores each month's calls on their own and averages the months' ROC AUCs, each weighted by its number of calls."
+section = "forward-folds-by-month"
+example = "fold-spread"
+
+[concepts.relations]
+computed-from = ["model-evaluation/roc-auc"]
+
+[[concepts]]
+id = "forward-score"
+term = "forward score"
+context = "model-evaluation"
+definition = "The book's forward score is the within-month ROC AUC on the forward folds, and the rest of the book calls it that."
+section = "forward-folds-by-month"
+example = "fold-spread"
+
+[concepts.relations]
+computed-from = ["model-evaluation/within-month-roc-auc"]
+
+[[concepts]]
+id = "within-fold-roc-auc"
+term = "within-fold ROC AUC"
+context = "model-evaluation"
+definition = "The within-fold ROC AUC is the ROC AUC inside each fold, averaged over the folds with weights equal to each fold's calls."
+section = "four-schemes-on-development"
+example = "four-ways-to-split"
+
+[concepts.relations]
+computed-from = ["model-evaluation/roc-auc"]
+
+[[concepts]]
+id = "leakage"
+term = "leakage"
+context = "model-evaluation"
+aliases = ["leak"]
+definition = "Leakage is information in the training rows that would not be there at the moment of prediction, so the score promises more than use will give."
+section = "ask-when-each-column-is-known"
+example = "duration-leak"
+agrees = [{ book = "time-series-forecasting", definition = "A backtest leaks when a window's model sees a reading from at or after its cutoff." }]
+
+[[concepts]]
+id = "target-leakage"
+term = "target leakage"
+context = "model-evaluation"
+definition = "Target leakage is leakage through a column recorded after, or because of, the outcome."
+section = "ask-when-each-column-is-known"
+
+[concepts.relations]
+broader = ["model-evaluation/leakage"]
+
+[[concepts]]
+id = "adversarial-validation"
+term = "adversarial validation"
+context = "model-evaluation"
+definition = "Adversarial validation trains a classifier to tell training rows from later rows; if it can, the two differ, and its strongest columns say where."
+section = "train-rows-against-later-rows"
+example = "tell-train-from-later"
+
+[[concepts]]
+id = "search-space"
+term = "search space"
+context = "model-evaluation"
+definition = "The set of ranges that a search draws from is its search space."
+section = "settings-that-matter"
+
+[[concepts]]
+id = "random-search"
+term = "random search"
+context = "model-evaluation"
+definition = "A random search draws each setting at random from the search space, so each trial tests a new value of every setting."
+section = "random-search-same-budget"
+example = "random-budgets"
+
+[[concepts]]
+id = "tpe"
+term = "TPE"
+context = "model-evaluation"
+aliases = ["Bayesian optimisation (TPE)"]
+definition = "TPE, a kind of Bayesian optimisation, proposes each next setting from a model of which settings have scored well so far."
+section = "bayesian-search-with-tpe"
+example = "tpe-budgets"
+
+[[concepts]]
+id = "winners-curse"
+term = "winner's curse"
+context = "model-evaluation"
+definition = "The winner's curse is the amount by which the best score in a search overstates the chosen setting's score on new calls."
+section = "the-best-score-is-optimistic"
+example = "winners-curse"
+
+[[concepts]]
+id = "calibrated"
+term = "calibrated"
+context = "model-evaluation"
+aliases = ["calibration"]
+definition = "A model is calibrated when, among the calls it gives a probability p, the share that subscribe is close to p."
+section = "are-the-probabilities-right"
+example = "calibration-by-hand"
+
+[concepts.relations]
+same-as = ["https://rollingedition.com/concepts/artificial-intelligence/calibrated"]
+
+[[concepts]]
+id = "calibrator"
+term = "calibrator"
+context = "model-evaluation"
+definition = "A calibrator is a small second step that takes a model's probability and returns a corrected one, and it is fitted on calls that the model did not train on, so that its corrections reflect how the model errs on calls it has not seen."
+section = "calibrators-on-development"
+example = "calibrators-compared"
+
+[[concepts]]
+id = "sigmoid-method"
+term = "sigmoid method"
+context = "model-evaluation"
+aliases = ["Platt's method", "Platt scaling"]
+definition = "The sigmoid method fits a logistic curve to the scores"
+section = "calibrators-on-development"
+example = "calibrators-compared"
+applies_to = ["scikit-learn"]
+
+[concepts.relations]
+broader = ["model-evaluation/calibrator"]
+
+[[concepts]]
+id = "isotonic-method"
+term = "isotonic method"
+context = "model-evaluation"
+aliases = ["isotonic regression"]
+definition = "The isotonic method fits a step function that never falls."
+section = "calibrators-on-development"
+example = "calibrators-compared"
+applies_to = ["scikit-learn"]
+
+[concepts.relations]
+broader = ["model-evaluation/calibrator"]
+
+[[concepts]]
+id = "temperature-scaling"
+term = "temperature scaling"
+context = "model-evaluation"
+definition = "The third method, temperature scaling, divides the model's logit, its log-odds, by one fitted number."
+section = "calibrators-on-development"
+example = "calibrators-compared"
+applies_to = ["scikit-learn"]
+
+[concepts.relations]
+broader = ["model-evaluation/calibrator"]
+
+[[concepts]]
+id = "expected-value"
+term = "expected value"
+context = "model-evaluation"
+definition = "The expected value of a call is the value of a subscription times its probability, minus the cost of the call."
+section = "expected-value-per-call"

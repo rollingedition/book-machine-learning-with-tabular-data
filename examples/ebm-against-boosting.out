@@ -1,0 +1,10 @@
+glass-box model (EBM), within-month ROC AUC on the forward folds: 0.592 (95% interval 0.574 to 0.610; 9,249 calls)
+HistGradientBoostingClassifier, within-month ROC AUC on the forward folds: 0.546 (95% interval 0.528 to 0.563; 9,249 calls)
+carried logistic regression, within-month ROC AUC on the forward folds: 0.636 (95% interval 0.618 to 0.653; 9,249 calls)
+EBM minus carried logistic regression: -0.044 (95% interval -0.058 to -0.030; 9,249 calls)
+verdict: established: the paired interval excludes 0
+EBM term, fitted before June 2009, rank 1, euribor3m: 0.282
+EBM term, fitted before June 2009, rank 2, contact: 0.269
+EBM term, fitted before June 2009, rank 3, month: 0.247
+EBM term, fitted before June 2009, rank 4, age: 0.121
+EBM term, fitted before June 2009, rank 5, day_of_week: 0.108

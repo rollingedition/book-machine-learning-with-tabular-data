@@ -1,0 +1,26 @@
+random folds: 5
+random calls validated: 36,939
+random within-fold ROC AUC: 0.706
+random range of fold ROC AUCs: 0.692 to 0.716
+grouped folds: 5
+grouped calls validated: 36,939
+grouped within-fold ROC AUC: 0.554
+grouped range of fold ROC AUCs: 0.482 to 0.664
+row-order folds: 4
+row-order calls validated: 29,548
+row-order within-fold ROC AUC: 0.513
+row-order range of fold ROC AUCs: 0.442 to 0.599
+row-order split 1 last training month: 2008-05
+row-order split 1 validation calls in that month: 372
+row-order split 2 last training month: 2008-07
+row-order split 2 validation calls in that month: 4,044
+row-order split 3 last training month: 2008-08
+row-order split 3 validation calls in that month: 1,832
+row-order split 4 last training month: 2009-04
+row-order split 4 validation calls in that month: 878
+forward folds: 4
+forward calls validated: 9,249
+forward within-fold ROC AUC: 0.546
+forward range of fold ROC AUCs: 0.534 to 0.573
+forward within-fold interval: 0.528 to 0.563
+forward pooled ROC AUC, not the forward score: 0.600

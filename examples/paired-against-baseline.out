@@ -1,0 +1,10 @@
+chapter 1 model ROC AUC: 0.584
+logistic baseline ROC AUC: 0.551
+poutcome rule ROC AUC: 0.591
+difference, chapter 1 model minus logistic baseline: 0.033 (95% interval 0.013 to 0.052; 9,249 calls)
+verdict against logistic baseline: established: the paired interval excludes 0
+difference, chapter 1 model minus poutcome rule: -0.007 (95% interval -0.024 to 0.010; 9,249 calls)
+verdict against poutcome rule: no difference that this data can show: the paired interval includes 0
+difference, chapter 1 model minus logistic baseline, resampled independently: 0.033 (95% interval 0.009 to 0.057; 9,249 calls)
+interval width against logistic baseline, paired: 0.039
+interval width against logistic baseline, resampled independently: 0.048

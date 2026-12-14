@@ -1,0 +1,6 @@
+spline knots: 5
+columns the spline makes from age: 6
+logistic regression, age as one column, within-month forward ROC AUC: 0.621 (95% interval 0.603 to 0.638; 9,249 calls)
+logistic regression, age as a spline, within-month forward ROC AUC: 0.636 (95% interval 0.618 to 0.653; 9,249 calls)
+difference, one column minus spline: -0.015 (95% interval -0.020 to -0.010; 9,249 calls)
+verdict: established: the paired interval excludes 0

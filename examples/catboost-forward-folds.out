@@ -1,0 +1,10 @@
+CatBoost, ROC AUC on 2009-03 alone: 0.477
+CatBoost, ROC AUC on 2009-04 alone: 0.490
+CatBoost, ROC AUC on 2009-05 alone: 0.592
+CatBoost, ROC AUC on 2009-06 alone: 0.581
+CatBoost, within-month ROC AUC on the forward folds: 0.561 (95% interval 0.542 to 0.577; 9,249 calls)
+CatBoost, pooled ROC AUC (pooled, not the forward score): 0.420 (95% interval 0.402 to 0.437; 9,249 calls)
+calls in 2009-03 whose month never occurs in the training calls: 282 of 282
+calls in 2009-04 whose month never occurs in the training calls: 2,458 of 2,458
+calls in 2009-05 whose month never occurs in the training calls: 0 of 5,794
+calls in 2009-06 whose month never occurs in the training calls: 0 of 715

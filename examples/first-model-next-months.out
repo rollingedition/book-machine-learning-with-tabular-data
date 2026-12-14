@@ -1,0 +1,9 @@
+train calls (2008): 27,690
+test calls (March to June 2009): 9,249
+subscribed, test: 1,356
+base rate, test: 0.147
+test calls in months absent from training: 2,740
+constant score, ROC AUC: 0.500
+constant score, average precision: 0.147
+model ROC AUC, test: 0.584
+model average precision, test: 0.183

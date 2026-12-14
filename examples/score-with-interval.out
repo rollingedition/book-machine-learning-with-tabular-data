@@ -1,0 +1,2 @@
+chapter 1 model ROC AUC: 0.584 (95% interval 0.568 to 0.599; 9,249 calls)
+logistic baseline ROC AUC: 0.551 (95% interval 0.534 to 0.568; 9,249 calls)

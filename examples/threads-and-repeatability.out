@@ -1,0 +1,6 @@
+training calls: 36,224
+validation calls (June 2009): 715
+HistGradientBoostingClassifier, two fits give identical probabilities: yes
+LightGBM, two fits give identical probabilities: yes
+XGBoost, two fits give identical probabilities: yes
+CatBoost, 100 rounds, depth 4, two fits give identical probabilities: yes

@@ -1,0 +1,5 @@
+boosting, unknown kept as a level, within-month forward ROC AUC: 0.546 (95% interval 0.528 to 0.563; 9,249 calls)
+boosting, unknown as a missing value, within-month forward ROC AUC: 0.546 (95% interval 0.528 to 0.563; 9,249 calls)
+difference, kept minus missing: 0.0000 (95% interval 0.0000 to 0.0000; 9,249 calls)
+verdict: no difference that this data can show: the paired interval includes 0
+calls whose two scores differ: 0

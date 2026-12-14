@@ -1,0 +1,8 @@
+TPE, best of 10 settings (mean search-fold ROC AUC): 0.594 at 20 fits
+TPE, best of 20 settings (mean search-fold ROC AUC): 0.594 at 40 fits
+TPE, best of 30 settings (mean search-fold ROC AUC): 0.594 at 60 fits
+best trial, counted from 1: 4
+best trial was a random startup trial: yes
+best TPE-proposed score (trials 11 to 30, counted from 1): 0.591
+best settings: l2_regularization=1.296, learning_rate=0.02532, max_iter=181, max_leaf_nodes=4, min_samples_leaf=106
+fits, whole search: 60

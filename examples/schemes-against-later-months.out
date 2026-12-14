@@ -1,0 +1,19 @@
+later calls: 4,249
+later subscribed: 1,945
+later base rate: 0.458
+later months scored within: 15
+later months left out: 0
+later calls left out of within-month: 0
+later pooled ROC AUC: 0.636
+later pooled interval: 0.619 to 0.652
+later within-month ROC AUC: 0.637
+later within-month interval: 0.620 to 0.654
+random within-fold ROC AUC: 0.706
+random later minus within-fold: -0.069
+grouped within-fold ROC AUC: 0.554
+grouped later minus within-fold: 0.082
+row-order within-fold ROC AUC: 0.513
+row-order later minus within-fold: 0.123
+forward within-fold ROC AUC: 0.546
+forward later minus within-fold: 0.091
+figure: figures/four-schemes.svg

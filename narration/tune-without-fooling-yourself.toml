@@ -1,0 +1,35 @@
+# Chapter tune-without-fooling-yourself's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.grid-budgets]
+say = "The code runs the grid's thirty settings in their sorted order, scores each on the two search months, and counts the fits as it goes. It prints the best score after ten settings, after twenty and after thirty, each with its fit count. The first line reads {{out:grid-budgets:grid, best of 10 settings (mean search-fold ROC AUC)}}."
+
+[examples.random-budgets]
+say = "The code draws thirty settings from the search space with a generator that is seeded the same way every run, scores them in the order they were drawn, and prints the best score after ten, twenty and thirty settings. The first line reads {{out:random-budgets:random search, best of 10 settings (mean search-fold ROC AUC)}}."
+
+[examples.tpe-budgets]
+say = "The code runs thirty trials of the TPE search, each scored on the two search months, and prints the best score after ten, twenty and thirty trials. The first line reads {{out:tpe-budgets:TPE, best of 10 settings (mean search-fold ROC AUC)}}. It also prints the best trial, counted from 1, which is {{out:tpe-budgets:best trial, counted from 1}}, whether that trial was one of the ten random startup trials, the best score among the trials that TPE's model proposed, and the winner's settings."
+
+[examples.winners-curse]
+say = "The code reruns the TPE search, then scores its winner and the default settings on the two search months and on the two unused months, March and April 2009. It prints the search-fold means, each setting's gap between search and unused months, and the curse measure, the difference of the two gaps, with its interval. The winner's search-fold mean is {{out:winners-curse:winner, mean search-fold ROC AUC}}. Then come the unused-month scores, the paired differences against both logistic regressions, the carried model, and the later calls, scored once."
+
+[examples.defaults-against-tuned]
+say = "The code scores the default settings, the TPE winner, the final logistic regression and the logistic regression at alpha 1.0 on the two search months, with intervals from {{out:defaults-against-tuned:bootstrap resamples per interval}} bootstrap resamples, and then prints the paired differences between them. The defaults score {{out:defaults-against-tuned:defaults, within-month ROC AUC on the search months}}."
+
+[[tables]]
+section = "settings-that-matter"
+starts = "| Setting | Range the search draws from"
+say = "The table lists the five settings that the search moves, the range each one is drawn from, and whether that range is spread evenly or on a log scale."
+
+[terms]
+"l2" = "L two"
+"TPE" = "T P E"
+
+[words]
+learning_rate = "learning rate"
+l2_regularization = "L two regularisation"
+max_iter = "max iter"
+max_leaf_nodes = "max leaf nodes"
+min_samples_leaf = "min samples leaf"

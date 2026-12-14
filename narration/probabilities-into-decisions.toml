@@ -1,0 +1,29 @@
+# Chapter probabilities-into-decisions's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"Chawla and colleagues (2002)" = "Chawla and colleagues in two thousand and two"
+"CalibratedClassifierCV" = "calibrated classifier C V"
+"TunedThresholdClassifierCV" = "tuned threshold classifier C V"
+"FrozenEstimator" = "frozen estimator"
+"SMOTENC" = "smote N C"
+"SMOTE" = "smote"
+
+[words]
+
+[examples.calibration-by-hand]
+say = "The code fits the carried logistic regression on each forward month's earlier months, pools its predictions over the four forward months, and sorts them into ten bins of equal width. It prints the pooled rate, the mean prediction, the log loss and the Brier score, then the calls, the mean prediction and the observed rate for the bins that hold calls."
+
+[examples.calibrators-compared]
+say = "The code fits the logistic regression on the 2008 calls. It fits three calibrators on March and April 2009 and scores them, and the uncalibrated model, on May, where the rule stated before the numbers picks one. Then it fits the calibrators again on March to May and scores every candidate on June. For each month it prints each candidate's Brier score, log loss and mean prediction, each calibrator's paired Brier difference from the uncalibrated model with an interval, and the order by Brier score. It saves the reliability figure for June: the uncalibrated model's bins on the left, and on the right three calibrators, each fitted on March to May 2009."
+
+[examples.base-rate-shift]
+say = "The code fits the logistic regression on the 2008 calls only, and fits isotonic calibration on the calls of March to June 2009. For each forward month it prints the observed rate and the mean prediction before and after calibration. For the later calls, July 2009 to November 2010, it prints the rate, the mean predictions and the Brier scores before and after, and the within-month ROC AUC before and after, with the paired difference. Then it prints the range of base scores that the calibrator was fitted on, how many later calls fall below and above it, the calibrated value below the range and how many fitting calls that step rests on, how many later calls get that value and the share of them that subscribed, the number of distinct probabilities before and after, and the within-month ROC AUC after calibration with ties broken by the uncalibrated score."
+
+[examples.threshold-for-value]
+say = "The code fits the logistic regression on every call before May 2009 and scores May's calls with it. On those probabilities it prints the value and the calls at the threshold of one eighth, with the mean prediction and the observed rate of the calls it makes, the best threshold on a grid from 0.05 to 0.50 found on May itself, and the top tenth of the calls. It prints the threshold that scikit-learn's tuner picks when fitted on the calls before May and what it calls on May, and, for comparison, the tuner's threshold fitted on May's own calls by shuffled folds. Last, it prints the share of each forward month's calls that the one-eighth threshold calls, and the best grid threshold on the four forward months pooled. The values are in illustrative units."
+
+[examples.resampling-and-probabilities]
+say = "The code scores the logistic regression on the forward folds three ways: plain, with class weights balanced, and with SMOTENC resampling of the training folds. For each it prints the mean prediction and the within-month ROC AUC, with the paired differences from the plain model and their verdicts."

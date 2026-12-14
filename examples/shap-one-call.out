@@ -1,0 +1,10 @@
+largest additivity error over the next-months test calls: 0.000
+subscription probability of the highest-scoring call: 0.447
+base value (log odds): -3.203
+  contribution of age: 0.587
+  contribution of cons_conf_idx: 0.501
+  contribution of emp_var_rate: 0.464
+  contribution of euribor3m: 0.463
+  contribution of pdays: 0.324
+base plus all contributions: -0.214
+model log odds for the call: -0.214

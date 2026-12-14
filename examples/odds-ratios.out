@@ -1,0 +1,13 @@
+development calls: 36,939
+cons_conf_idx, odds ratio per raw unit: 0.987
+emp_var_rate, odds ratio per raw unit: 0.945
+euribor3m, odds ratio per raw unit: 0.957
+nr_employed, odds ratio per raw unit: 0.999
+pdays, odds ratio per raw unit: 0.999
+poutcome = success against reference level nonexistent, odds ratio: 1.005
+cons_conf_idx, odds ratio per raw unit, alpha 1.0: 0.998
+emp_var_rate, odds ratio per raw unit, alpha 1.0: 0.483
+euribor3m, odds ratio per raw unit, alpha 1.0: 1.498
+nr_employed, odds ratio per raw unit, alpha 1.0: 0.993
+pdays, odds ratio per raw unit, alpha 1.0: 0.999
+poutcome = success against reference level nonexistent, odds ratio, alpha 1.0: 1.102

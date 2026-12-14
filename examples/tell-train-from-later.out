@@ -1,0 +1,14 @@
+development calls: 36,939
+later calls: 4,249
+honest 19, all calls, out-of-fold ROC AUC for later calls: 1.000
+one column, place 1: cons_price_idx 1.000
+one column, place 2: cons_conf_idx 1.000
+one column, place 3: euribor3m 1.000
+one column, place 4: nr_employed 0.998
+one column, place 5: emp_var_rate 0.976
+planted_export_batch (planted), one-column ROC AUC: 0.971
+planted_export_batch (planted), place among the 22: 6
+planted_account_opened_30d (planted), one-column ROC AUC: 0.664
+planted_account_opened_30d (planted), place among the 22: 12
+planted_followup_code (planted), one-column ROC AUC: 0.654
+planted_followup_code (planted), place among the 22: 13

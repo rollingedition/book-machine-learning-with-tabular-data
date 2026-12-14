@@ -1,0 +1,29 @@
+development calls: 36,939
+development months: 11
+calls in 2008-05: 7,763
+calls in 2008-06: 4,374
+calls in 2008-07: 6,685
+calls in 2008-08: 5,175
+calls in 2008-10: 67
+calls in 2008-11: 3,616
+calls in 2008-12: 10
+calls in 2009-03: 282
+calls in 2009-04: 2,458
+calls in 2009-05: 5,794
+calls in 2009-06: 715
+combinations of the four columns: 11
+months sharing a combination: 0
+combination 01: emp_var_rate 1.100 cons_price_idx 93.994 cons_conf_idx -36.400 nr_employed 5191.000; month 2008-05; calls 7,763
+combination 02: emp_var_rate 1.400 cons_price_idx 94.465 cons_conf_idx -41.800 nr_employed 5228.100; month 2008-06; calls 4,374
+combination 03: emp_var_rate 1.400 cons_price_idx 93.918 cons_conf_idx -42.700 nr_employed 5228.100; month 2008-07; calls 6,685
+combination 04: emp_var_rate 1.400 cons_price_idx 93.444 cons_conf_idx -36.100 nr_employed 5228.100; month 2008-08; calls 5,175
+combination 05: emp_var_rate -0.100 cons_price_idx 93.798 cons_conf_idx -40.400 nr_employed 5195.800; month 2008-10; calls 67
+combination 06: emp_var_rate -0.100 cons_price_idx 93.200 cons_conf_idx -42.000 nr_employed 5195.800; month 2008-11; calls 3,616
+combination 07: emp_var_rate -0.200 cons_price_idx 92.756 cons_conf_idx -45.900 nr_employed 5176.300; month 2008-12; calls 10
+combination 08: emp_var_rate -1.800 cons_price_idx 92.843 cons_conf_idx -50.000 nr_employed 5099.100; month 2009-03; calls 282
+combination 09: emp_var_rate -1.800 cons_price_idx 93.075 cons_conf_idx -47.100 nr_employed 5099.100; month 2009-04; calls 2,458
+combination 10: emp_var_rate -1.800 cons_price_idx 92.893 cons_conf_idx -46.200 nr_employed 5099.100; month 2009-05; calls 5,794
+combination 11: emp_var_rate -2.900 cons_price_idx 92.963 cons_conf_idx -40.800 nr_employed 5076.200; month 2009-06; calls 715
+combinations of all five economic columns: 141
+months sharing one of those combinations: 0
+most distinct euribor3m values in one month: 22

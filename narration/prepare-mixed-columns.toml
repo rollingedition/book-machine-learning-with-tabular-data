@@ -1,0 +1,68 @@
+# Chapter prepare-mixed-columns's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.table-report-summary]
+say = "The code writes skrub's table report to a temporary folder that is removed when the code ends, and prints no part of the report. It prints the development calls, the number of columns, and counts of the table's columns by dtype: categories, numbers and text."
+
+[examples.string-columns]
+say = "The code lists the honest columns by dtype, then runs the old check for object columns and the check for str columns, and shows that the old check still finds the one text column and raises a warning. Last, it confirms that a converted text column has the str dtype and counts the honest columns."
+
+[examples.logistic-by-hand]
+say = "The code runs one hundred steps of gradient descent on age, campaign and previous, scaled on the 2008 calls, and prints the intercept and the three weights next to scikit-learn's logistic regression. The two agree, and the largest difference is printed at the end."
+
+[examples.alpha-path]
+say = "The code scores the final model, with one-hot categories, scaled numbers and the age spline, at values of alpha from one upward by factors of ten, and stops when the score falls. It prints each score, the rule, the chosen alpha with its interval, and its paired difference from alpha one, then the deprecation warning for C and the largest difference between C equal to one and alpha equal to one."
+
+[examples.encoders-compared]
+say = "The code scores the logistic regression with one-hot codes and with ordinal codes, and the boosting model with native categories and with ordinal codes, each on the forward folds with an interval. It then prints the two paired differences, each with its interval and a verdict."
+
+[examples.unknown-counts]
+say = "The code counts the unknown labels in each categorical column of the development calls, then counts the calls whose pdays is 999 and gives the subscribed rate for those calls and for the rest. It only counts and describes, and fits nothing."
+
+[examples.unknown-as-category-or-missing]
+say = "The code scores the boosting model twice on the forward folds, once with unknown kept as a level and once with it treated as missing. It prints both scores with their intervals, the paired difference, and how many calls scored differently, which is none."
+
+[examples.sentinel-as-missing]
+say = "The code makes pdays missing where it reads 999, and compares the logistic regression with pdays as a number against the same model with pdays missing and an indicator, on the forward folds. It prints both scores, the paired difference with its interval, and the verdict."
+
+[examples.age-spline]
+say = "The code compares the logistic regression with age as one scaled column against the same model with age as a spline of five knots. It prints the number of columns the spline makes, both scores with their intervals, and the paired difference."
+
+[examples.odds-ratios]
+say = "The code fits the logistic regression on all development calls at the chosen penalty and prints, in name order, the five numeric columns with the largest weights per standard deviation, as odds ratios per raw unit, and one level of poutcome against its reference level. It then prints the same six readings for a fit with alpha equal to one. It scores nothing."
+
+[examples.target-encode-by-hand]
+say = "The code combines job and education into one column and encodes it by hand and with scikit-learn's TargetEncoder, using a splitter as its cross-fitting. It prints the number of levels, the number of calls encoded on each side, and the largest difference from the library on each set of calls."
+
+[examples.table-vectorizer-choices]
+say = "The code fits skrub's TableVectorizer on the training rows of the fourth forward fold, prints the transformer chosen for each column in name order, and the width of its output. It then scores boosting on the calls of June 2009 alone, one month and one fold."
+
+[examples.linear-or-boosting]
+say = "The code scores four models on the forward folds with intervals: the one-column rule on poutcome, the final logistic regression, and boosting on native categories and on ordinal codes. It prints the logistic regression minus each boosting model, with its interval and verdict."
+
+[[tables]]
+section = "read-odds-ratios"
+starts = "| Reading | At the chosen `alpha` | At `alpha` 1.0 |"
+say = "Six readings, one row each: five numeric columns, each an odds ratio per raw unit, and one level of poutcome against its reference level. Each row gives the reading at the chosen alpha and at alpha 1.0, so the reader can see which one changes side of 1."
+
+[[tables]]
+section = "encodings-for-each-model"
+starts = "| Model | Encoding | Within-month forward ROC AUC |"
+say = "Four scores, one row each: the logistic regression with one-hot columns and with ordinal codes, and boosting with native categories and with ordinal codes. Each cell gives the within-month ROC AUC on the forward folds with its interval. The prose reads the two models one at a time."
+
+[terms]
+"TableReport" = "table report"
+"LogisticRegression" = "logistic regression"
+"SimpleImputer" = "simple imputer"
+"SplineTransformer" = "spline transformer"
+"TargetEncoder" = "target encoder"
+"TableVectorizer" = "table vectorizer"
+"job|education" = "job by education"
+"OneHotEncoder" = "one-hot encoder"
+
+[words]
+"degree - two" = "degree minus two"
+"1.10" = "one point ten"
+"1.10.0" = "one point ten"

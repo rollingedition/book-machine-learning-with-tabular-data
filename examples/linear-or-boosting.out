@@ -1,0 +1,8 @@
+one-column rule (poutcome), within-month forward ROC AUC: 0.529 (95% interval 0.513 to 0.544; 9,249 calls)
+final logistic regression, within-month forward ROC AUC: 0.636 (95% interval 0.618 to 0.653; 9,249 calls)
+boosting, make_hgb(), within-month forward ROC AUC: 0.546 (95% interval 0.528 to 0.563; 9,249 calls)
+boosting, make_hgb() on ordinal codes, within-month forward ROC AUC: 0.565 (95% interval 0.547 to 0.582; 9,249 calls)
+difference, logistic regression minus boosting: 0.090 (95% interval 0.070 to 0.110; 9,249 calls)
+verdict: established: the paired interval excludes 0
+difference, logistic regression minus boosting on ordinal codes: 0.070 (95% interval 0.053 to 0.089; 9,249 calls)
+verdict: established: the paired interval excludes 0

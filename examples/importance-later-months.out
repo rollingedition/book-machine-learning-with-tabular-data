@@ -1,0 +1,45 @@
+economic columns that take one value in every month: cons_conf_idx, cons_price_idx, emp_var_rate, nr_employed
+carried logistic regression, later calls, within-month ROC AUC: 0.666
+carried logistic regression, later calls, within-month ROC AUC, 95% interval: 0.650 to 0.683
+carried logistic regression, June 2009, rank 1: pdays, drop 0.061
+carried logistic regression, June 2009, rank 2: contact, drop 0.025
+carried logistic regression, June 2009, rank 3: previous, drop 0.024
+carried logistic regression, June 2009, rank 4: poutcome, drop 0.008
+carried logistic regression, June 2009, rank 5: marital, drop 0.008
+carried logistic regression, later calls, rank 1: pdays, drop 0.125
+carried logistic regression, later calls, rank 2: contact, drop 0.026
+carried logistic regression, later calls, rank 3: previous, drop 0.008
+carried logistic regression, later calls, rank 4: poutcome, drop 0.005
+carried logistic regression, later calls, rank 5: campaign, drop 0.004
+carried logistic regression, June 2009, drop for emp_var_rate: 0.000 (rank 9)
+carried logistic regression, June 2009, drop for cons_price_idx: 0.000 (rank 9)
+carried logistic regression, June 2009, drop for cons_conf_idx: 0.000 (rank 9)
+carried logistic regression, June 2009, drop for euribor3m: -0.001 (rank 16)
+carried logistic regression, June 2009, drop for nr_employed: 0.000 (rank 9)
+carried logistic regression, later calls, drop for emp_var_rate: 0.000 (rank 10)
+carried logistic regression, later calls, drop for cons_price_idx: 0.000 (rank 10)
+carried logistic regression, later calls, drop for cons_conf_idx: 0.000 (rank 10)
+carried logistic regression, later calls, drop for euribor3m: -0.000 (rank 16)
+carried logistic regression, later calls, drop for nr_employed: 0.000 (rank 10)
+HistGradientBoostingClassifier, later calls, within-month ROC AUC: 0.637
+HistGradientBoostingClassifier, later calls, within-month ROC AUC, 95% interval: 0.620 to 0.654
+HistGradientBoostingClassifier, June 2009, rank 1: euribor3m, drop 0.023
+HistGradientBoostingClassifier, June 2009, rank 2: pdays, drop 0.022
+HistGradientBoostingClassifier, June 2009, rank 3: job, drop 0.019
+HistGradientBoostingClassifier, June 2009, rank 4: contact, drop 0.016
+HistGradientBoostingClassifier, June 2009, rank 5: poutcome, drop 0.014
+HistGradientBoostingClassifier, later calls, rank 1: pdays, drop 0.069
+HistGradientBoostingClassifier, later calls, rank 2: contact, drop 0.024
+HistGradientBoostingClassifier, later calls, rank 3: poutcome, drop 0.018
+HistGradientBoostingClassifier, later calls, rank 4: education, drop 0.005
+HistGradientBoostingClassifier, later calls, rank 5: day_of_week, drop 0.004
+HistGradientBoostingClassifier, June 2009, drop for emp_var_rate: 0.000 (rank 9)
+HistGradientBoostingClassifier, June 2009, drop for cons_price_idx: 0.000 (rank 9)
+HistGradientBoostingClassifier, June 2009, drop for cons_conf_idx: 0.000 (rank 9)
+HistGradientBoostingClassifier, June 2009, drop for euribor3m: 0.023 (rank 1)
+HistGradientBoostingClassifier, June 2009, drop for nr_employed: 0.000 (rank 9)
+HistGradientBoostingClassifier, later calls, drop for emp_var_rate: 0.000 (rank 9)
+HistGradientBoostingClassifier, later calls, drop for cons_price_idx: 0.000 (rank 9)
+HistGradientBoostingClassifier, later calls, drop for cons_conf_idx: 0.000 (rank 9)
+HistGradientBoostingClassifier, later calls, drop for euribor3m: 0.000 (rank 9)
+HistGradientBoostingClassifier, later calls, drop for nr_employed: 0.000 (rank 9)

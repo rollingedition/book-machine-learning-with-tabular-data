@@ -1,0 +1,10 @@
+carried logistic regression, average prediction by age: 26.0: 0.074; 33.8: 0.073; 41.5: 0.073; 49.2: 0.073; 57.0: 0.073
+carried logistic regression, average prediction by campaign: 1.0: 0.074; 2.5: 0.073; 4.0: 0.072; 5.5: 0.071; 7.0: 0.071
+carried logistic regression, age grid: 26.0, 33.8, 41.5, 49.2, 57.0
+carried logistic regression, row 27691 minus row 27690, log odds at each age: 0.037, 0.037, 0.037, 0.037, 0.037
+carried logistic regression, row 27692 minus row 27690, log odds at each age: -0.000, -0.000, -0.000, -0.000, -0.000
+HistGradientBoostingClassifier, average prediction by age: 26.0: 0.081; 33.8: 0.071; 41.5: 0.066; 49.2: 0.064; 57.0: 0.073
+HistGradientBoostingClassifier, average prediction by campaign: 1.0: 0.074; 2.5: 0.075; 4.0: 0.074; 5.5: 0.065; 7.0: 0.061
+HistGradientBoostingClassifier, age grid: 26.0, 33.8, 41.5, 49.2, 57.0
+HistGradientBoostingClassifier, row 27691 minus row 27690, log odds at each age: -0.169, -0.008, -0.207, -0.082, 0.027
+HistGradientBoostingClassifier, row 27692 minus row 27690, log odds at each age: -0.103, -0.103, 0.000, 0.000, 0.000
