@@ -195,7 +195,7 @@ threadpoolctl==3.8.0
     # via
     #   imbalanced-learn
     #   scikit-learn
-tokenizers==0.23.3
+tokenizers==1.0.0
     # via tabicl
 torch==2.15.0+cpu
     # via
