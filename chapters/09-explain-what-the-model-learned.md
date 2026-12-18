@@ -144,7 +144,7 @@ This comparison is not an argument that readability costs accuracy. It shows one
 
 Every number in this chapter is a statement about a model. A drop, a contribution and a term each say how the score moves when the model's inputs move. None of them says what moves the subscriptions. A column with a large drop is one the model uses, and a column with a large contribution is one the model used for that call. Neither is a cause, and an explanation of a model cannot show which change in the world would change an outcome.
 
-That is why changing `age` in a call's record and watching the score move is not a lever the team has. The model shows how it scores a call. A change to a record is a change that the model was not built to test, and the calls it learned from hold no record of what would have happened after such a change. A question about cause needs a different design.
+That is why changing `age` in a call's record and watching the score move is not a lever the team has. The model shows how it scores a call. A change to a record is a change that the model was not built to test, and the calls it learned from hold no record of what would have happened after such a change. A question about cause needs a different design. Estimating what a change would do, from data that a team logged rather than a test that it ran, is the subject of another book: [Causal Inference for Data Scientists](https://rollingedition.com/causal-inference-for-data-scientists/draw-the-graph-before-the-data#what-the-potential-outcomes-are).
 
 Which columns a team may use to make a call is a question for its own law and policy. This book does not give legal advice on it.
 
