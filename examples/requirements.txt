@@ -197,7 +197,7 @@ threadpoolctl==3.8.0
     #   scikit-learn
 tokenizers==1.0.0
     # via tabicl
-torch==2.15.0+cpu
+torch==2.16.0
     # via
     #   -r requirements.in
     #   tabicl
