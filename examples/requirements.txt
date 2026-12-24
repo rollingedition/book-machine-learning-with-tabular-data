@@ -221,5 +221,5 @@ tzdata==2026.6
     # via python-dateutil
 urllib3==2.8.0
     # via requests
-xgboost-cpu==3.4.1
+xgboost-cpu==3.5.0
     # via -r requirements.in
