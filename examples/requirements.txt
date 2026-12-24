@@ -133,7 +133,7 @@ plotly==7.2.0
     # via catboost
 psutil==7.2.2
     # via tabicl
-pyarrow==26.0.1
+pyarrow==27.0.0
     # via -r requirements.in
 pydot==4.0.1
     # via skrub
