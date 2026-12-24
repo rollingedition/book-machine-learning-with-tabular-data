@@ -6,7 +6,7 @@ numpy==2.5.5
 scipy==1.18.1
 matplotlib==3.11.2
 lightgbm==4.7.0
-xgboost-cpu==3.4.1
+xgboost-cpu==3.5.0
 catboost==1.2.10
 skrub==0.12.0
 optuna==5.1.0

@@ -11,7 +11,7 @@ difference, logistic regression minus HistGradientBoostingClassifier, native cat
 verdict: established: the paired interval excludes 0
 difference, logistic regression minus LightGBM, native categories: 0.065 (95% interval 0.047 to 0.085; 9,249 calls)
 verdict: established: the paired interval excludes 0
-difference, logistic regression minus XGBoost, native categories: 0.074 (95% interval 0.056 to 0.093; 9,249 calls)
+difference, logistic regression minus XGBoost, native categories: 0.091 (95% interval 0.072 to 0.109; 9,249 calls)
 verdict: established: the paired interval excludes 0
 difference, logistic regression minus HistGradientBoostingClassifier, ordinal codes: 0.070 (95% interval 0.053 to 0.089; 9,249 calls)
 verdict: established: the paired interval excludes 0
