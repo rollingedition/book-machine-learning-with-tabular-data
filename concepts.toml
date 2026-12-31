@@ -13,6 +13,7 @@ section = "look-at-the-calls"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/feature-engineering/target"]
+prerequisite-of = ["supervised-learning/supervised-learning"]
 
 [[concepts]]
 id = "supervised-learning"
@@ -38,6 +39,9 @@ context = "supervised-learning"
 definition = "The base rate is the share of calls in a named set whose client subscribed."
 section = "look-at-the-calls"
 
+[concepts.relations]
+measured-from = ["supervised-learning/label"]
+
 [[concepts]]
 id = "baseline"
 term = "baseline"
@@ -59,6 +63,7 @@ agrees = [{ book = "time-series-forecasting", definition = "the features: the re
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/search-and-recommendation/feature"]
+prerequisite-of = ["supervised-learning/supervised-learning", "feature-engineering/prediction-time"]
 
 [[concepts]]
 id = "prediction-time"
@@ -69,6 +74,7 @@ section = "frame-the-prediction"
 
 [concepts.relations]
 prerequisite-of = ["model-evaluation/leakage"]
+close-to = ["https://rollingedition.com/concepts/time-series-forecasting/cutoff"]
 
 [[concepts]]
 id = "logistic-regression"
@@ -77,6 +83,10 @@ context = "supervised-learning"
 definition = "Logistic regression scores a call by a weighted sum of its columns and turns the sum into a probability with the logistic function."
 section = "a-linear-model-you-can-read"
 example = "logistic-by-hand"
+
+[concepts.relations]
+computed-from = ["https://rollingedition.com/concepts/artificial-intelligence/logistic-function"]
+implemented-by = ["scikit-learn"]
 
 [[concepts]]
 id = "gradient-descent"
@@ -97,6 +107,9 @@ aliases = ["odds ratios"]
 definition = "An odds ratio is the factor by which the odds of subscribing change when one column rises by one unit and the others stay fixed."
 section = "read-odds-ratios"
 example = "odds-ratios"
+
+[concepts.relations]
+computed-from = ["supervised-learning/logistic-regression"]
 
 [[concepts]]
 id = "regularisation"
@@ -122,6 +135,7 @@ example = "encoders-compared"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/natural-language-processing/one-hot-encoding"]
+computed-from = ["feature-engineering/categorical-column"]
 
 [[concepts]]
 id = "ordinal-encoding"
@@ -130,12 +144,19 @@ context = "feature-engineering"
 definition = "Ordinal encoding replaces each level by an integer code."
 section = "encodings-for-each-model"
 
+[concepts.relations]
+computed-from = ["feature-engineering/categorical-column"]
+contrasts-with = ["feature-engineering/one-hot-encoding"]
+
 [[concepts]]
 id = "categorical-column"
 term = "categorical column"
 context = "feature-engineering"
 definition = "A categorical column holds labels from a fixed set, such as a job title, rather than quantities."
 section = "look-at-the-calls"
+
+[concepts.relations]
+broader = ["feature-engineering/feature"]
 
 [[concepts]]
 id = "missing-value"
@@ -153,6 +174,9 @@ definition = "A sentinel value is an ordinary-looking value that stands for some
 section = "unknown-and-the-sentinel"
 example = "sentinel-as-missing"
 
+[concepts.relations]
+contrasts-with = ["feature-engineering/missing-value"]
+
 [[concepts]]
 id = "spline"
 term = "spline"
@@ -160,6 +184,9 @@ context = "feature-engineering"
 definition = "A spline lets one column bend: it cuts the column's range at knots and joins smooth pieces between them."
 section = "age-without-a-straight-line"
 example = "age-spline"
+
+[concepts.relations]
+implemented-by = ["scikit-learn"]
 
 [[concepts]]
 id = "target-encoding"
@@ -170,6 +197,10 @@ section = "cross-fitted-target-encoding"
 example = "target-encode-by-hand"
 applies_to = ["scikit-learn"]
 
+[concepts.relations]
+computed-from = ["feature-engineering/categorical-column", "supervised-learning/label"]
+implemented-by = ["scikit-learn"]
+
 [[concepts]]
 id = "pipeline"
 term = "pipeline"
@@ -179,6 +210,9 @@ section = "fit-on-training-rows-only"
 example = "fit-before-split"
 applies_to = ["scikit-learn"]
 
+[concepts.relations]
+implemented-by = ["scikit-learn"]
+
 [[concepts]]
 id = "decision-tree"
 term = "decision tree"
@@ -186,6 +220,11 @@ context = "supervised-learning"
 definition = "A decision tree predicts by asking a sequence of questions, each about one column, and each a split of the rows at one cut."
 section = "one-split-by-hand"
 example = "best-first-split"
+
+[concepts.relations]
+part-of = ["supervised-learning/random-forest", "supervised-learning/gradient-boosting"]
+contrasts-with = ["supervised-learning/logistic-regression"]
+implemented-by = ["scikit-learn"]
 
 [[concepts]]
 id = "overfitting"
@@ -206,6 +245,9 @@ definition = "A random forest averages many trees, each grown on a bootstrap sam
 section = "forests-and-native-categories"
 example = "forest-on-ordinal-codes"
 
+[concepts.relations]
+implemented-by = ["scikit-learn"]
+
 [[concepts]]
 id = "learning-rate"
 term = "learning rate"
@@ -217,6 +259,7 @@ example = "boosting-by-hand"
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/deep-learning/step-size"]
 broader = ["supervised-learning/hyperparameter"]
+part-of = ["supervised-learning/gradient-boosting"]
 
 [[concepts]]
 id = "gradient-boosting"
@@ -228,6 +271,8 @@ example = "boosting-by-hand"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/gradient-boosted-trees"]
+implemented-by = ["scikit-learn", "lightgbm", "xgboost-cpu", "catboost"]
+prerequisite-of = ["supervised-learning/early-stopping", "https://rollingedition.com/concepts/search-and-recommendation/lambdamart"]
 
 [[concepts]]
 id = "histogram-binning"
@@ -237,6 +282,9 @@ definition = "Histogram binning sorts a column's values into at most 255 bins be
 section = "boosting-from-scratch"
 example = "boosting-by-hand"
 applies_to = ["scikit-learn"]
+
+[concepts.relations]
+part-of = ["supervised-learning/gradient-boosting"]
 
 [[concepts]]
 id = "early-stopping"
@@ -257,6 +305,9 @@ context = "supervised-learning"
 definition = "A hyperparameter is a setting chosen before fitting, such as the learning rate, that the fit itself does not learn."
 section = "settings-that-matter"
 
+[concepts.relations]
+prerequisite-of = ["model-evaluation/search-space"]
+
 [[concepts]]
 id = "in-context-learning"
 term = "in-context learning"
@@ -266,7 +317,8 @@ section = "learning-from-a-context"
 example = "in-context-by-hand"
 
 [concepts.relations]
-prerequisite-of = ["supervised-learning/tabular-foundation-model"]
+prerequisite-of = ["supervised-learning/tabular-foundation-model", "supervised-learning/context-size"]
+close-to = ["https://rollingedition.com/concepts/prompt-engineering/in-context-learning"]
 
 [[concepts]]
 id = "context-size"
@@ -283,6 +335,11 @@ definition = "A tabular foundation model is pretrained on many tables, often syn
 section = "learning-from-a-context"
 example = "tabicl-same-rows"
 
+[concepts.relations]
+implemented-by = ["tabicl"]
+close-to = ["https://rollingedition.com/concepts/time-series-forecasting/foundation-model"]
+contrasts-with = ["supervised-learning/logistic-regression"]
+
 [[concepts]]
 id = "class-imbalance"
 term = "class imbalance"
@@ -290,6 +347,10 @@ context = "supervised-learning"
 definition = "Class imbalance is a label whose classes are far from equal in number."
 section = "imbalance-and-resampling"
 example = "resampling-and-probabilities"
+
+[concepts.relations]
+measured-from = ["supervised-learning/label"]
+prerequisite-of = ["supervised-learning/class-weights", "supervised-learning/smotenc"]
 
 [[concepts]]
 id = "class-weights"
@@ -308,6 +369,9 @@ section = "imbalance-and-resampling"
 example = "resampling-and-probabilities"
 applies_to = ["imbalanced-learn"]
 
+[concepts.relations]
+implemented-by = ["imbalanced-learn"]
+
 [[concepts]]
 id = "permutation-importance"
 term = "permutation importance"
@@ -316,6 +380,10 @@ definition = "Permutation importance is the drop in a score when one column's va
 section = "permutation-importance-by-hand"
 example = "permutation-by-hand"
 
+[concepts.relations]
+contrasts-with = ["https://rollingedition.com/concepts/search-and-recommendation/feature-importance"]
+implemented-by = ["scikit-learn"]
+
 [[concepts]]
 id = "partial-dependence"
 term = "partial dependence"
@@ -323,6 +391,10 @@ context = "supervised-learning"
 definition = "Partial dependence is the model's average prediction as one column is set to each value in turn for every call."
 section = "partial-dependence-curves"
 example = "partial-dependence"
+
+[concepts.relations]
+contrasts-with = ["supervised-learning/permutation-importance"]
+implemented-by = ["scikit-learn"]
 
 [[concepts]]
 id = "shap-value"
@@ -334,6 +406,10 @@ section = "shap-values-for-one-call"
 example = "shap-one-call"
 applies_to = ["shap"]
 
+[concepts.relations]
+contrasts-with = ["supervised-learning/permutation-importance", "supervised-learning/partial-dependence"]
+implemented-by = ["shap"]
+
 [[concepts]]
 id = "glass-box-model"
 term = "glass-box model"
@@ -341,6 +417,11 @@ context = "supervised-learning"
 definition = "A glass-box model is one that a person can read directly, from the model itself."
 section = "a-glass-box-model"
 example = "ebm-against-boosting"
+
+[concepts.relations]
+narrower = ["supervised-learning/logistic-regression"]
+contrasts-with = ["supervised-learning/gradient-boosting"]
+implemented-by = ["interpret-core"]
 
 [[concepts]]
 id = "precision"
@@ -376,6 +457,7 @@ example = "confusion-by-hand"
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/search-and-recommendation/confusion-matrix"]
+measured-from = ["supervised-learning/label"]
 
 [[concepts]]
 id = "roc-auc"
@@ -384,6 +466,10 @@ context = "model-evaluation"
 definition = "ROC AUC is the chance that a randomly chosen subscriber scores above a randomly chosen non-subscriber, with a tie counting half."
 section = "rank-with-roc-auc"
 example = "auc-by-hand"
+
+[concepts.relations]
+measured-from = ["supervised-learning/label"]
+implemented-by = ["scikit-learn"]
 
 [[concepts]]
 id = "average-precision"
@@ -396,6 +482,8 @@ applies_to = ["scikit-learn"]
 
 [concepts.relations]
 contrasts-with = ["model-evaluation/roc-auc"]
+computed-from = ["model-evaluation/precision"]
+implemented-by = ["scikit-learn"]
 
 [[concepts]]
 id = "log-loss"
@@ -405,6 +493,12 @@ definition = "Log loss is the mean, over calls, of the negative log of the proba
 section = "precision-log-loss-brier"
 example = "loss-by-hand"
 
+[concepts.relations]
+measured-from = ["supervised-learning/label"]
+contrasts-with = ["model-evaluation/roc-auc"]
+close-to = ["https://rollingedition.com/concepts/natural-language-processing/cross-entropy"]
+implemented-by = ["scikit-learn"]
+
 [[concepts]]
 id = "brier-score"
 term = "Brier score"
@@ -413,6 +507,11 @@ definition = "The Brier score is the mean squared difference between the predict
 section = "precision-log-loss-brier"
 example = "loss-by-hand"
 
+[concepts.relations]
+measured-from = ["supervised-learning/label"]
+contrasts-with = ["model-evaluation/roc-auc"]
+implemented-by = ["scikit-learn"]
+
 [[concepts]]
 id = "call-budget"
 term = "call budget"
@@ -420,6 +519,9 @@ context = "model-evaluation"
 definition = "A call budget is the share of calls the team will make, taken from the top of the ranking."
 section = "subscriptions-per-budget"
 example = "budget-curve"
+
+[concepts.relations]
+prerequisite-of = ["model-evaluation/lift"]
 
 [[concepts]]
 id = "lift"
@@ -440,6 +542,9 @@ definition = "A gains curve plots, against the share of the list called from the
 section = "gains-against-random"
 example = "rough-gains-curve"
 
+[concepts.relations]
+computed-from = ["model-evaluation/recall", "model-evaluation/call-budget"]
+
 [[concepts]]
 id = "bootstrap-interval"
 term = "bootstrap interval"
@@ -449,7 +554,8 @@ section = "a-score-with-an-interval"
 example = "score-with-interval"
 
 [concepts.relations]
-close-to = ["https://rollingedition.com/concepts/search-and-recommendation/bootstrap"]
+close-to = ["https://rollingedition.com/concepts/search-and-recommendation/bootstrap", "https://rollingedition.com/concepts/artificial-intelligence/percentile-bootstrap", "https://rollingedition.com/concepts/prompt-engineering/bootstrap-interval"]
+prerequisite-of = ["model-evaluation/paired-comparison"]
 
 [[concepts]]
 id = "paired-comparison"
@@ -460,7 +566,7 @@ section = "compare-on-the-same-calls"
 example = "paired-against-baseline"
 
 [concepts.relations]
-close-to = ["https://rollingedition.com/concepts/artificial-intelligence/paired-comparison", "https://rollingedition.com/concepts/llm-observability/paired-comparison"]
+close-to = ["https://rollingedition.com/concepts/artificial-intelligence/paired-comparison", "https://rollingedition.com/concepts/llm-observability/paired-comparison", "https://rollingedition.com/concepts/prompt-engineering/paired-comparison"]
 
 [[concepts]]
 id = "cross-validation"
@@ -481,6 +587,11 @@ definition = "A training set is the rows a model learns from."
 section = "random-folds"
 example = "four-ways-to-split"
 
+[concepts.relations]
+part-of = ["model-evaluation/cross-validation"]
+prerequisite-of = ["supervised-learning/overfitting", "feature-engineering/pipeline"]
+same-as = ["https://rollingedition.com/concepts/artificial-intelligence/training-split"]
+
 [[concepts]]
 id = "validation-set"
 term = "validation set"
@@ -488,6 +599,10 @@ context = "model-evaluation"
 definition = "A validation set is the rows that a model is scored on to check it."
 section = "random-folds"
 example = "four-ways-to-split"
+
+[concepts.relations]
+part-of = ["model-evaluation/cross-validation"]
+close-to = ["https://rollingedition.com/concepts/artificial-intelligence/validation-split"]
 
 [[concepts]]
 id = "held-out-set"
@@ -498,7 +613,8 @@ section = "score-the-next-months"
 example = "first-model-next-months"
 
 [concepts.relations]
-same-as = ["https://rollingedition.com/concepts/llm-evaluation/held-out", "https://rollingedition.com/concepts/document-parsing/held-out-set"]
+same-as = ["https://rollingedition.com/concepts/llm-evaluation/held-out", "https://rollingedition.com/concepts/document-parsing/held-out-set", "https://rollingedition.com/concepts/prompt-engineering/held-out"]
+contrasts-with = ["model-evaluation/validation-set"]
 
 [[concepts]]
 id = "stratified-folds"
@@ -511,6 +627,8 @@ example = "four-ways-to-split"
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/artificial-intelligence/stratified-split"]
+broader = ["model-evaluation/cross-validation"]
+implemented-by = ["scikit-learn"]
 
 [[concepts]]
 id = "distribution-shift"
@@ -520,6 +638,9 @@ definition = "Distribution shift is a change between the rows a model learns fro
 section = "why-months-leak"
 example = "month-fingerprint"
 
+[concepts.relations]
+measured-from = ["model-evaluation/adversarial-validation"]
+
 [[concepts]]
 id = "forward-folds"
 term = "forward folds"
@@ -527,6 +648,9 @@ context = "model-evaluation"
 definition = "Forward folds validate each month on a model trained only on the months before it."
 section = "forward-folds-by-month"
 example = "splits-by-hand"
+
+[concepts.relations]
+broader = ["model-evaluation/cross-validation"]
 
 [[concepts]]
 id = "within-month-roc-auc"
@@ -548,7 +672,7 @@ section = "forward-folds-by-month"
 example = "fold-spread"
 
 [concepts.relations]
-computed-from = ["model-evaluation/within-month-roc-auc"]
+computed-from = ["model-evaluation/within-month-roc-auc", "model-evaluation/forward-folds"]
 
 [[concepts]]
 id = "within-fold-roc-auc"
@@ -596,6 +720,9 @@ context = "model-evaluation"
 definition = "The set of ranges that a search draws from is its search space."
 section = "settings-that-matter"
 
+[concepts.relations]
+prerequisite-of = ["model-evaluation/random-search", "model-evaluation/tpe"]
+
 [[concepts]]
 id = "random-search"
 term = "random search"
@@ -613,6 +740,10 @@ definition = "TPE, a kind of Bayesian optimisation, proposes each next setting f
 section = "bayesian-search-with-tpe"
 example = "tpe-budgets"
 
+[concepts.relations]
+contrasts-with = ["model-evaluation/random-search"]
+implemented-by = ["optuna"]
+
 [[concepts]]
 id = "winners-curse"
 term = "winner's curse"
@@ -620,6 +751,9 @@ context = "model-evaluation"
 definition = "The winner's curse is the amount by which the best score in a search overstates the chosen setting's score on new calls."
 section = "the-best-score-is-optimistic"
 example = "winners-curse"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/experimentation/winners-curse"]
 
 [[concepts]]
 id = "calibrated"
@@ -632,6 +766,8 @@ example = "calibration-by-hand"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/artificial-intelligence/calibrated"]
+measured-from = ["model-evaluation/log-loss", "model-evaluation/brier-score"]
+prerequisite-of = ["model-evaluation/calibrator"]
 
 [[concepts]]
 id = "calibrator"
@@ -640,6 +776,9 @@ context = "model-evaluation"
 definition = "A calibrator is a small second step that takes a model's probability and returns a corrected one, and it is fitted on calls that the model did not train on, so that its corrections reflect how the model errs on calls it has not seen."
 section = "calibrators-on-development"
 example = "calibrators-compared"
+
+[concepts.relations]
+implemented-by = ["scikit-learn"]
 
 [[concepts]]
 id = "sigmoid-method"
@@ -666,6 +805,7 @@ applies_to = ["scikit-learn"]
 
 [concepts.relations]
 broader = ["model-evaluation/calibrator"]
+contrasts-with = ["model-evaluation/sigmoid-method"]
 
 [[concepts]]
 id = "temperature-scaling"
@@ -678,6 +818,7 @@ applies_to = ["scikit-learn"]
 
 [concepts.relations]
 broader = ["model-evaluation/calibrator"]
+contrasts-with = ["model-evaluation/sigmoid-method"]
 
 [[concepts]]
 id = "expected-value"
