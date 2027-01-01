@@ -8,7 +8,7 @@ context = "supervised-learning"                # the context of every concept be
 id = "label"
 term = "label"
 context = "supervised-learning"
-definition = "The label is the outcome the model learns to predict; here, whether the client subscribed."
+definition = "A label, or target, is the value that a model learns to predict, known for each row of its training data. The model predicts it from other columns, the features."
 section = "look-at-the-calls"
 
 [concepts.relations]
@@ -26,7 +26,7 @@ section = "look-at-the-calls"
 id = "classification"
 term = "classification"
 context = "supervised-learning"
-definition = "a kind of supervised learning whose label is one of a fixed set of classes"
+definition = "Classification, in machine learning, is predicting which of a fixed set of classes a case belongs to, such as whether an email is spam. It is a kind of supervised learning, because the model learns from cases whose class is known."
 section = "look-at-the-calls"
 
 [concepts.relations]
@@ -36,7 +36,7 @@ broader = ["supervised-learning/supervised-learning"]
 id = "base-rate"
 term = "base rate"
 context = "supervised-learning"
-definition = "The base rate is the share of calls in a named set whose client subscribed."
+definition = "The base rate is the share of all cases in which an outcome happens, before any model is used. It is the mark for a model's picks to beat: if 5% of customers buy, a list picked at random is about 5% buyers."
 section = "look-at-the-calls"
 
 [concepts.relations]
@@ -46,7 +46,7 @@ measured-from = ["supervised-learning/label"]
 id = "baseline"
 term = "baseline"
 context = "supervised-learning"
-definition = "A baseline is a rule or a simple model, scored on the same calls, that a model must beat to be worth its cost."
+definition = "A baseline is a simple method, or the system already in use, scored on the same data with the same measure as anything new. The comparison shows whether the new one is worth its cost."
 section = "start-from-baselines"
 
 [concepts.relations]
@@ -57,9 +57,9 @@ id = "feature"
 term = "feature"
 context = "feature-engineering"
 aliases = ["features"]
-definition = "A feature is a column the model may read when it makes a prediction."
+definition = "A feature is an input value a model reads to make a prediction, such as a customer's age, the hour of the day or a product's price. In a table, each feature is usually one column."
 section = "look-at-the-calls"
-agrees = [{ book = "time-series-forecasting", definition = "the features: the readings and facts the model may use for the row's hour." }]
+agrees = [{ book = "time-series-forecasting", definition = "A feature is an input value a model reads to make a prediction, such as a customer's age, the hour of the day or a product's price. In a table, each feature is usually one column." }]
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/search-and-recommendation/feature"]
@@ -69,7 +69,7 @@ prerequisite-of = ["supervised-learning/supervised-learning", "feature-engineeri
 id = "prediction-time"
 term = "prediction time"
 context = "feature-engineering"
-definition = "the moment of prediction is when the team picks whom to call, before the call is placed, and only what is known then may be a feature."
+definition = "Prediction time is the moment when a model is used to make a real prediction. Only information available by then may be a feature, because anything recorded later will be missing when the model is used."
 section = "frame-the-prediction"
 
 [concepts.relations]
@@ -80,7 +80,7 @@ close-to = ["https://rollingedition.com/concepts/time-series-forecasting/cutoff"
 id = "logistic-regression"
 term = "logistic regression"
 context = "supervised-learning"
-definition = "Logistic regression scores a call by a weighted sum of its columns and turns the sum into a probability with the logistic function."
+definition = "Logistic regression is a model for yes-or-no outcomes: it multiplies each input by a learned weight, adds them up and turns the sum into a probability between 0 and 1. Each weight shows which way its input pushes the prediction."
 section = "a-linear-model-you-can-read"
 example = "logistic-by-hand"
 
@@ -92,7 +92,7 @@ implemented-by = ["scikit-learn"]
 id = "gradient-descent"
 term = "gradient descent"
 context = "supervised-learning"
-definition = "Gradient descent improves the weights in small steps against the slope of the loss."
+definition = "Gradient descent is a way to train a model: work out how the error changes as each weight changes, move every weight a small step in the direction that lowers the error, and repeat until the error stops falling."
 section = "a-linear-model-you-can-read"
 example = "logistic-by-hand"
 
@@ -104,7 +104,7 @@ id = "odds-ratio"
 term = "odds ratio"
 context = "supervised-learning"
 aliases = ["odds ratios"]
-definition = "An odds ratio is the factor by which the odds of subscribing change when one column rises by one unit and the others stay fixed."
+definition = "An odds ratio is the odds of an outcome in one case divided by its odds in another, where the odds are the chance that it happens divided by the chance that it doesn't. For a logistic regression, it is the factor by which the odds change when one input rises by one unit and the others stay fixed. Above 1 the outcome becomes more likely, below 1 less likely."
 section = "read-odds-ratios"
 example = "odds-ratios"
 
@@ -116,7 +116,7 @@ id = "regularisation"
 term = "regularisation"
 context = "supervised-learning"
 aliases = ["regularization"]
-definition = "Regularisation adds a penalty on the size of the weights, set by `alpha`, so the model keeps a weight large only when the data pays for it."
+definition = "Regularisation is a limit on a model's complexity during training, most often a penalty that grows with the size of its weights. A weight stays large only if the data supports it well, which can reduce overfitting."
 section = "regularisation-and-scaling"
 applies_to = ["scikit-learn"]
 example = "alpha-path"
@@ -129,7 +129,7 @@ id = "one-hot-encoding"
 term = "one-hot encoding"
 context = "feature-engineering"
 aliases = ["one-hot"]
-definition = "One-hot encoding turns a categorical column into one 0-or-1 column per level."
+definition = "One-hot encoding turns a category into numbers: each possible value gets its own position, which holds 1 for the value present and 0 for all the others. A model can then use the category without treating it as an amount."
 section = "encodings-for-each-model"
 example = "encoders-compared"
 
@@ -141,7 +141,7 @@ computed-from = ["feature-engineering/categorical-column"]
 id = "ordinal-encoding"
 term = "ordinal encoding"
 context = "feature-engineering"
-definition = "Ordinal encoding replaces each level by an integer code."
+definition = "Ordinal encoding turns a column of categories into numbers by giving each category an integer, such as low 0, medium 1, high 2. The integers carry an order, so a linear model reads an order into the categories even when they have none."
 section = "encodings-for-each-model"
 
 [concepts.relations]
@@ -152,7 +152,7 @@ contrasts-with = ["feature-engineering/one-hot-encoding"]
 id = "categorical-column"
 term = "categorical column"
 context = "feature-engineering"
-definition = "A categorical column holds labels from a fixed set, such as a job title, rather than quantities."
+definition = "A categorical column holds names from a fixed set, such as a job title, rather than quantities."
 section = "look-at-the-calls"
 
 [concepts.relations]
@@ -162,7 +162,7 @@ broader = ["feature-engineering/feature"]
 id = "missing-value"
 term = "missing value"
 context = "feature-engineering"
-definition = "A missing value is a cell in which nothing was recorded."
+definition = "A missing value, in a table of data, is a cell in which nothing was recorded, such as an age that a customer did not give. Before a model reads the column, the gap can be filled with a typical value or kept as a value of its own."
 section = "unknown-and-the-sentinel"
 example = "sentinel-as-missing"
 
@@ -170,7 +170,7 @@ example = "sentinel-as-missing"
 id = "sentinel-value"
 term = "sentinel value"
 context = "feature-engineering"
-definition = "A sentinel value is an ordinary-looking value that stands for something else, such as 999 for never contacted."
+definition = "A sentinel value is an ordinary-looking value that stands for something else, such as 999 in a column of days since the last contact, for a customer who was never contacted. A model that takes it for a real number learns from a quantity that was never measured."
 section = "unknown-and-the-sentinel"
 example = "sentinel-as-missing"
 
@@ -181,7 +181,7 @@ contrasts-with = ["feature-engineering/missing-value"]
 id = "spline"
 term = "spline"
 context = "feature-engineering"
-definition = "A spline lets one column bend: it cuts the column's range at knots and joins smooth pieces between them."
+definition = "A spline is a smooth curve made of simple pieces joined at points called knots. It lets a linear model follow an input whose effect bends, instead of adding the same amount for every extra unit."
 section = "age-without-a-straight-line"
 example = "age-spline"
 
@@ -192,7 +192,7 @@ implemented-by = ["scikit-learn"]
 id = "target-encoding"
 term = "target encoding"
 context = "feature-engineering"
-definition = "Target encoding replaces each level by the label's mean among training rows with that level, cross-fitted so that a row's own label never enters its code."
+definition = "Target encoding turns a column of categories into numbers by replacing each category with the average outcome of the training rows that have it. For a training row, that average should come from other rows only (cross-fitting), so that the row's own outcome never enters its number."
 section = "cross-fitted-target-encoding"
 example = "target-encode-by-hand"
 applies_to = ["scikit-learn"]
@@ -205,7 +205,7 @@ implemented-by = ["scikit-learn"]
 id = "pipeline"
 term = "pipeline"
 context = "feature-engineering"
-definition = "A pipeline chains preparation steps and a model, so that every step is fitted on each split's training rows only."
+definition = "A pipeline, in machine learning, is a chain of data preparation steps and a model, fitted together as one. When it's fitted on the training rows alone, nothing about the rows held back for testing reaches the model through its preparation."
 section = "fit-on-training-rows-only"
 example = "fit-before-split"
 applies_to = ["scikit-learn"]
@@ -217,7 +217,7 @@ implemented-by = ["scikit-learn"]
 id = "decision-tree"
 term = "decision tree"
 context = "supervised-learning"
-definition = "A decision tree predicts by asking a sequence of questions, each about one column, and each a split of the rows at one cut."
+definition = "A decision tree is a model that predicts by asking a sequence of yes-or-no questions, each about one column of the data, such as whether a customer's age is over 30. Rows that give the same answers get the same prediction."
 section = "one-split-by-hand"
 example = "best-first-split"
 
@@ -230,7 +230,7 @@ implemented-by = ["scikit-learn"]
 id = "overfitting"
 term = "overfitting"
 context = "supervised-learning"
-definition = "Overfitting is fitting the training rows so closely, noise included, that the score on new rows falls."
+definition = "Overfitting is when a model fits its training data so closely, noise included, that it does worse on new data. The usual sign is a score that keeps improving on the training data while it gets worse on data held back."
 section = "grow-a-tree-and-overfit"
 example = "depth-against-score"
 
@@ -241,7 +241,7 @@ same-as = ["https://rollingedition.com/concepts/artificial-intelligence/overfitt
 id = "random-forest"
 term = "random forest"
 context = "supervised-learning"
-definition = "A random forest averages many trees, each grown on a bootstrap sample of the rows with a random subset of columns tried at each split."
+definition = "A random forest is a model that averages the predictions of many decision trees, each grown on a random sample of the rows, with a random subset of the columns tried at each split. The trees make different errors, and averaging cancels much of them."
 section = "forests-and-native-categories"
 example = "forest-on-ordinal-codes"
 
@@ -252,7 +252,7 @@ implemented-by = ["scikit-learn"]
 id = "learning-rate"
 term = "learning rate"
 context = "supervised-learning"
-definition = "The learning rate scales each new tree's contribution to the model, so a small rate takes small steps and needs more trees to reach the same fit."
+definition = "The learning rate is the number that sets how far each step of training moves a model. In gradient boosting, it scales what each new tree adds, so a small rate needs more trees to reach the same fit."
 section = "boosting-from-scratch"
 example = "boosting-by-hand"
 
@@ -265,7 +265,7 @@ part-of = ["supervised-learning/gradient-boosting"]
 id = "gradient-boosting"
 term = "gradient boosting"
 context = "supervised-learning"
-definition = "Gradient boosting corrects a flat prediction by adding small trees one after another, each fitted to the gradient of the loss of the model so far."
+definition = "Gradient boosting builds a model from many small decision trees, added one after another so that each corrects what the ones before it got wrong. What is wrong is read from the gradient of the loss, the slope that shows which way each prediction should move."
 section = "boosting-from-scratch"
 example = "boosting-by-hand"
 
@@ -278,7 +278,7 @@ prerequisite-of = ["supervised-learning/early-stopping", "https://rollingedition
 id = "histogram-binning"
 term = "histogram binning"
 context = "supervised-learning"
-definition = "Histogram binning sorts a column's values into at most 255 bins before the trees search for cuts"
+definition = "Histogram binning, in training decision trees, is a way to save time: it groups each column's values into a limited number of ranges, often no more than 255. The trees then look for cuts only between ranges, not between every two neighbouring values."
 section = "boosting-from-scratch"
 example = "boosting-by-hand"
 applies_to = ["scikit-learn"]
@@ -290,7 +290,7 @@ part-of = ["supervised-learning/gradient-boosting"]
 id = "early-stopping"
 term = "early stopping"
 context = "supervised-learning"
-definition = "Early stopping ends boosting at the round where the score on a set aside for it stopped improving."
+definition = "Early stopping is a way to limit overfitting in a model trained in rounds: after each round, score it on data kept out of training, stop once the score no longer improves, and keep the model from the best round."
 section = "stop-boosting-on-a-forward-fold"
 example = "early-stopping-rounds"
 
@@ -302,7 +302,7 @@ same-as = ["https://rollingedition.com/concepts/search-and-recommendation/early-
 id = "hyperparameter"
 term = "hyperparameter"
 context = "supervised-learning"
-definition = "A hyperparameter is a setting chosen before fitting, such as the learning rate, that the fit itself does not learn."
+definition = "A hyperparameter is a setting of a model that is chosen before training, such as the learning rate or the depth of a decision tree, and not learned from the data. Trying different values to find good ones is called tuning."
 section = "settings-that-matter"
 
 [concepts.relations]
@@ -312,7 +312,7 @@ prerequisite-of = ["model-evaluation/search-space"]
 id = "in-context-learning"
 term = "in-context learning"
 context = "supervised-learning"
-definition = "In-context learning predicts a row from a context of labelled rows given at prediction time, with no training on them."
+definition = "In-context learning is a model doing a task from examples placed in its input, with no training on them. Its weights don't change, so it lasts only while the examples are in the input."
 section = "learning-from-a-context"
 example = "in-context-by-hand"
 
@@ -324,14 +324,14 @@ close-to = ["https://rollingedition.com/concepts/prompt-engineering/in-context-l
 id = "context-size"
 term = "context size"
 context = "supervised-learning"
-definition = "The context size is the number of labelled rows that the model reads with each prediction"
+definition = "Context size, for a tabular foundation model, is the number of labelled rows given to the model with the rows it predicts. The model reads them at prediction time instead of being trained on them."
 section = "learning-from-a-context"
 
 [[concepts]]
 id = "tabular-foundation-model"
 term = "tabular foundation model"
 context = "supervised-learning"
-definition = "A tabular foundation model is pretrained on many tables, often synthetic, and predicts on a new table by in-context learning."
+definition = "A tabular foundation model is a model pretrained on many tables, often synthetic ones, so that it can predict on a new table without being trained on it. It reads the new table's labelled rows as examples and predicts the others from them."
 section = "learning-from-a-context"
 example = "tabicl-same-rows"
 
@@ -344,7 +344,7 @@ contrasts-with = ["supervised-learning/logistic-regression"]
 id = "class-imbalance"
 term = "class imbalance"
 context = "supervised-learning"
-definition = "Class imbalance is a label whose classes are far from equal in number."
+definition = "Class imbalance is when the classes that a model has to tell apart are far from equal in number, such as a few fraudulent payments among thousands of honest ones. A model that never predicts the rare class is then right most of the time."
 section = "imbalance-and-resampling"
 example = "resampling-and-probabilities"
 
@@ -356,7 +356,7 @@ prerequisite-of = ["supervised-learning/class-weights", "supervised-learning/smo
 id = "class-weights"
 term = "class weights"
 context = "supervised-learning"
-definition = "Class weights tell the fit to count each subscriber more heavily in the loss."
+definition = "Class weights are numbers that make some classes count more than others in the loss that a model is trained on. They are used when one class is rare, so that the model does not learn to ignore it."
 section = "imbalance-and-resampling"
 example = "resampling-and-probabilities"
 
@@ -364,7 +364,7 @@ example = "resampling-and-probabilities"
 id = "smotenc"
 term = "SMOTENC"
 context = "supervised-learning"
-definition = "SMOTENC, from imbalanced-learn, creates synthetic subscribers, the idea that Chawla and colleagues (2002) introduced for SMOTE, and it handles numeric and categorical columns together."
+definition = "SMOTENC is a method for training data where one class is rare: it creates artificial examples of that class from similar real ones. It extends SMOTE, which handles only numeric columns, to tables that also have categorical ones."
 section = "imbalance-and-resampling"
 example = "resampling-and-probabilities"
 applies_to = ["imbalanced-learn"]
@@ -376,7 +376,7 @@ implemented-by = ["imbalanced-learn"]
 id = "permutation-importance"
 term = "permutation importance"
 context = "supervised-learning"
-definition = "Permutation importance is the drop in a score when one column's values are shuffled across the scored calls."
+definition = "Permutation importance is a measure of how much a model relies on one column: shuffle that column's values across the rows and see how far the model's score drops. A bigger drop means that the score depends more on that column."
 section = "permutation-importance-by-hand"
 example = "permutation-by-hand"
 
@@ -388,7 +388,7 @@ implemented-by = ["scikit-learn"]
 id = "partial-dependence"
 term = "partial dependence"
 context = "supervised-learning"
-definition = "Partial dependence is the model's average prediction as one column is set to each value in turn for every call."
+definition = "Partial dependence is a model's average prediction when one input is set to a given value in every row and the other inputs are left as they are. Plotted over many values, it shows how the model responds to that input on average."
 section = "partial-dependence-curves"
 example = "partial-dependence"
 
@@ -401,7 +401,7 @@ id = "shap-value"
 term = "SHAP value"
 context = "supervised-learning"
 aliases = ["SHAP values"]
-definition = "A call's SHAP values split its score, on the log-odds scale, into one contribution per column that add up, with a base value, to the score; each contribution is the column's average change to the score as it joins the other columns, over every order in which they could join."
+definition = "SHAP values explain one prediction by splitting it into contributions, one from each input. Added to a base value, the model's average output, they give the model's output for that case. Each contribution is that input's average effect on the output, over every order in which the inputs could be added."
 section = "shap-values-for-one-call"
 example = "shap-one-call"
 applies_to = ["shap"]
@@ -414,7 +414,7 @@ implemented-by = ["shap"]
 id = "glass-box-model"
 term = "glass-box model"
 context = "supervised-learning"
-definition = "A glass-box model is one that a person can read directly, from the model itself."
+definition = "A glass-box model is one whose workings a person can read directly, such as a sum with one weight for each input. No second method is then needed to estimate how it reached a prediction."
 section = "a-glass-box-model"
 example = "ebm-against-boosting"
 
@@ -427,7 +427,7 @@ implemented-by = ["interpret-core"]
 id = "precision"
 term = "precision"
 context = "model-evaluation"
-definition = "precision is the share of the calls made whose client subscribed."
+definition = "Precision is the share of a model's positive predictions that are correct: of everything it flagged, how much was what it said. High precision means few false alarms; it says nothing about the cases the model missed, which recall measures."
 section = "call-the-top-tenth"
 example = "confusion-by-hand"
 
@@ -439,7 +439,7 @@ computed-from = ["model-evaluation/confusion-matrix"]
 id = "recall"
 term = "recall"
 context = "model-evaluation"
-definition = "Recall is the share of all subscriptions in the scored set that the calls made found."
+definition = "Recall is the share of all the true cases in a dataset that a model or detector finds. A fraud detector that catches 80 of 100 real frauds has a recall of 80%, however many false alarms it raises."
 section = "count-outcomes-by-hand"
 example = "confusion-by-hand"
 
@@ -451,7 +451,7 @@ computed-from = ["model-evaluation/confusion-matrix"]
 id = "confusion-matrix"
 term = "confusion matrix"
 context = "model-evaluation"
-definition = "A confusion matrix counts the calls in each pairing of what the model decided and what happened."
+definition = "A confusion matrix is a table of counts that compares two sets of labels for the same items, usually the true class against the predicted one. The diagonal counts agreements, and every other cell counts one kind of disagreement."
 section = "count-outcomes-by-hand"
 example = "confusion-by-hand"
 
@@ -463,7 +463,7 @@ measured-from = ["supervised-learning/label"]
 id = "roc-auc"
 term = "ROC AUC"
 context = "model-evaluation"
-definition = "ROC AUC is the chance that a randomly chosen subscriber scores above a randomly chosen non-subscriber, with a tie counting half."
+definition = "ROC AUC is a score for how well a model ranks cases: the chance that a randomly chosen positive case gets a higher score than a randomly chosen negative one, with a tie counting half. At 0.5 the ranking is no better than guessing, and at 1.0 it is perfect."
 section = "rank-with-roc-auc"
 example = "auc-by-hand"
 
@@ -475,7 +475,7 @@ implemented-by = ["scikit-learn"]
 id = "average-precision"
 term = "average precision"
 context = "model-evaluation"
-definition = "Average precision goes down the list and, at each subscriber it reaches, takes the share of subscribers among the calls so far, then averages those shares over the subscribers; calls that share a score are reached together."
+definition = "Average precision is a score for a ranked list. At each positive case, take the share of positive cases among all the cases down to that point, then average those shares over the positive cases. It is high when the positive cases come first."
 section = "rank-with-roc-auc"
 example = "loss-by-hand"
 applies_to = ["scikit-learn"]
@@ -489,7 +489,7 @@ implemented-by = ["scikit-learn"]
 id = "log-loss"
 term = "log loss"
 context = "model-evaluation"
-definition = "Log loss is the mean, over calls, of the negative log of the probability the model gave to what happened."
+definition = "Log loss is a score for predicted probabilities: the average of the negative logarithm of the probability that the model gave to what happened. Lower is better, and a confident wrong prediction costs far more than a hesitant one."
 section = "precision-log-loss-brier"
 example = "loss-by-hand"
 
@@ -503,7 +503,7 @@ implemented-by = ["scikit-learn"]
 id = "brier-score"
 term = "Brier score"
 context = "model-evaluation"
-definition = "The Brier score is the mean squared difference between the predicted probability and the outcome, 0 or 1."
+definition = "The Brier score is a score for predicted probabilities: the average squared difference between each probability and what happened, counted as 1 if the event occurred and 0 if not. It runs from 0 for a perfect forecast to 1 for the worst possible one."
 section = "precision-log-loss-brier"
 example = "loss-by-hand"
 
@@ -516,7 +516,7 @@ implemented-by = ["scikit-learn"]
 id = "call-budget"
 term = "call budget"
 context = "model-evaluation"
-definition = "A call budget is the share of calls the team will make, taken from the top of the ranking."
+definition = "In this book, a call budget is the number or share of people on a list that a team can phone. When a model ranks the list, the team calls from the top until the budget runs out, so the budget sets the cut-off."
 section = "subscriptions-per-budget"
 example = "budget-curve"
 
@@ -527,7 +527,7 @@ prerequisite-of = ["model-evaluation/lift"]
 id = "lift"
 term = "lift"
 context = "model-evaluation"
-definition = "Lift at a budget is the precision of the calls made divided by the base rate of the same set"
+definition = "Lift measures how much richer in positive cases a model's top picks are than cases chosen at random: the share of positives among the picks divided by the share overall. A lift of 3 means that the picks hold about three times as many positive cases as a random pick of the same size."
 section = "subscriptions-per-budget"
 example = "budget-curve"
 
@@ -538,7 +538,7 @@ computed-from = ["model-evaluation/precision", "supervised-learning/base-rate"]
 id = "gains-curve"
 term = "gains curve"
 context = "model-evaluation"
-definition = "A gains curve plots, against the share of the list called from the top, the share of all subscriptions found by that point"
+definition = "A gains curve shows how well a model ranks cases: working down the list from the highest score, it plots the share of all positive cases found against the share of the list covered. On average, a random order gives a straight diagonal line."
 section = "gains-against-random"
 example = "rough-gains-curve"
 
@@ -549,7 +549,7 @@ computed-from = ["model-evaluation/recall", "model-evaluation/call-budget"]
 id = "bootstrap-interval"
 term = "bootstrap interval"
 context = "model-evaluation"
-definition = "A bootstrap interval resamples the scored calls with replacement 2,000 times, recomputes the score each time, and keeps the middle 95% of the results."
+definition = "A bootstrap interval is a confidence interval found by resampling: draw many samples from your own data with replacement, each as large as the original, recompute the score on each, and keep the middle 95%. It shows how much a score could move by chance."
 section = "a-score-with-an-interval"
 example = "score-with-interval"
 
@@ -561,7 +561,7 @@ prerequisite-of = ["model-evaluation/paired-comparison"]
 id = "paired-comparison"
 term = "paired comparison"
 context = "model-evaluation"
-definition = "A paired comparison scores two models on the same resampled calls and takes their difference within each resample, so the interval is for the difference itself."
+definition = "A paired comparison scores two systems on the same items and works on the difference for each item, or for each random sample of the items, not on two separate scores. Both face the same items, the hard ones included, so a real difference between them is easier to see."
 section = "compare-on-the-same-calls"
 example = "paired-against-baseline"
 
@@ -572,7 +572,7 @@ close-to = ["https://rollingedition.com/concepts/artificial-intelligence/paired-
 id = "cross-validation"
 term = "cross-validation"
 context = "model-evaluation"
-definition = "Cross-validation scores a model on several splits of the same calls, scoring each validated call in exactly one split, and reads the scores together."
+definition = "Cross-validation is a way to estimate how well a model will do on new data. In its usual form, it splits the data into parts, trains on all but one, scores the part left out, repeats for each part and averages the scores."
 section = "random-folds"
 example = "four-ways-to-split"
 
@@ -583,7 +583,7 @@ same-as = ["https://rollingedition.com/concepts/search-and-recommendation/cross-
 id = "training-set"
 term = "training set"
 context = "model-evaluation"
-definition = "A training set is the rows a model learns from."
+definition = "A training set is the part of a dataset that a model learns from. The rows used to tune and test the model are kept out of it, because a model can do well on rows it has already seen and badly on new ones."
 section = "random-folds"
 example = "four-ways-to-split"
 
@@ -596,7 +596,7 @@ same-as = ["https://rollingedition.com/concepts/artificial-intelligence/training
 id = "validation-set"
 term = "validation set"
 context = "model-evaluation"
-definition = "A validation set is the rows that a model is scored on to check it."
+definition = "A validation set is the part of a dataset kept out of training and used to compare models and choose settings. Because choices are made on it, its score tends to be optimistic, so a separate test set gives the final result."
 section = "random-folds"
 example = "four-ways-to-split"
 
@@ -608,7 +608,7 @@ close-to = ["https://rollingedition.com/concepts/artificial-intelligence/validat
 id = "held-out-set"
 term = "held-out set"
 context = "model-evaluation"
-definition = "A held-out set is kept out of every choice and scored only to report a result"
+definition = "A held-out set, also called a test split, is the part of a dataset kept out of training and every tuning decision, then scored once at the end. Because nothing was chosen on it, its score fairly estimates performance on new data like it."
 section = "score-the-next-months"
 example = "first-model-next-months"
 
@@ -621,7 +621,7 @@ id = "stratified-folds"
 term = "stratified folds"
 context = "model-evaluation"
 aliases = ["stratified"]
-definition = "Stratified means each fold keeps the share of subscribers close to the whole's"
+definition = "Stratified folds are the parts of a dataset used in cross-validation, split so that each has about the same share of every class as the whole. This matters when one class is rare and a random split could leave a fold with almost none."
 section = "random-folds"
 example = "four-ways-to-split"
 
@@ -634,7 +634,7 @@ implemented-by = ["scikit-learn"]
 id = "distribution-shift"
 term = "distribution shift"
 context = "model-evaluation"
-definition = "Distribution shift is a change between the rows a model learns from and the rows it is used on, in how the columns or the outcome are spread, or how the outcome depends on the columns."
+definition = "Distribution shift is a change between the data that a model learned from and the data it is used on: in the inputs, in how common an outcome is, or in how the outcome depends on the inputs. Scores from the old data may then no longer hold."
 section = "why-months-leak"
 example = "month-fingerprint"
 
@@ -645,7 +645,7 @@ measured-from = ["model-evaluation/adversarial-validation"]
 id = "forward-folds"
 term = "forward folds"
 context = "model-evaluation"
-definition = "Forward folds validate each month on a model trained only on the months before it."
+definition = "In this book, forward folds are a form of cross-validation for data with a time order: each fold trains only on earlier rows and validates on the period that follows. This keeps the future out of training, as it will be in real use."
 section = "forward-folds-by-month"
 example = "splits-by-hand"
 
@@ -656,7 +656,7 @@ broader = ["model-evaluation/cross-validation"]
 id = "within-month-roc-auc"
 term = "within-month ROC AUC"
 context = "model-evaluation"
-definition = "The within-month ROC AUC scores each month's calls on their own and averages the months' ROC AUCs, each weighted by its number of calls."
+definition = "In this book, within-month ROC AUC is how well a model ranks cases against others from the same month, averaged over the months with each weighted by its number of cases. It leaves out the credit that ordinary ROC AUC gives a model for telling good months from bad ones."
 section = "forward-folds-by-month"
 example = "fold-spread"
 
@@ -667,7 +667,7 @@ computed-from = ["model-evaluation/roc-auc"]
 id = "forward-score"
 term = "forward score"
 context = "model-evaluation"
-definition = "The book's forward score is the within-month ROC AUC on the forward folds, and the rest of the book calls it that."
+definition = "The forward score is this book's name for how well a model ranks cases within a month (ROC AUC), when each month is scored by a model trained only on the months before it and the months' scores are averaged, each weighted by its number of cases."
 section = "forward-folds-by-month"
 example = "fold-spread"
 
@@ -678,7 +678,7 @@ computed-from = ["model-evaluation/within-month-roc-auc", "model-evaluation/forw
 id = "within-fold-roc-auc"
 term = "within-fold ROC AUC"
 context = "model-evaluation"
-definition = "The within-fold ROC AUC is the ROC AUC inside each fold, averaged over the folds with weights equal to each fold's calls."
+definition = "Within-fold ROC AUC is how well a model ranks positives above negatives, measured inside each cross-validation fold and then averaged. Unlike one score over pooled predictions, it never compares a score from one fold's model with a score from another's."
 section = "four-schemes-on-development"
 example = "four-ways-to-split"
 
@@ -690,16 +690,16 @@ id = "leakage"
 term = "leakage"
 context = "model-evaluation"
 aliases = ["leak"]
-definition = "Leakage is information in the training rows that would not be there at the moment of prediction, so the score promises more than use will give."
+definition = "Leakage is the use, in training or testing a model, of information that would not be available at the moment of prediction, such as readings from after a forecast was made. It can make a test score look better than the model will do in use."
 section = "ask-when-each-column-is-known"
 example = "duration-leak"
-agrees = [{ book = "time-series-forecasting", definition = "A backtest leaks when a window's model sees a reading from at or after its cutoff." }]
+agrees = [{ book = "time-series-forecasting", definition = "Leakage is the use, in training or testing a model, of information that would not be available at the moment of prediction, such as readings from after a forecast was made. It can make a test score look better than the model will do in use." }]
 
 [[concepts]]
 id = "target-leakage"
 term = "target leakage"
 context = "model-evaluation"
-definition = "Target leakage is leakage through a column recorded after, or because of, the outcome."
+definition = "Target leakage is a kind of leakage: a model learns from a column recorded after the outcome or because of it, such as a cancellation date in a model that predicts cancellations. The column gives the answer away in training and is missing when the prediction is made."
 section = "ask-when-each-column-is-known"
 
 [concepts.relations]
@@ -709,7 +709,7 @@ broader = ["model-evaluation/leakage"]
 id = "adversarial-validation"
 term = "adversarial validation"
 context = "model-evaluation"
-definition = "Adversarial validation trains a classifier to tell training rows from later rows; if it can, the two differ, and its strongest columns say where."
+definition = "Adversarial validation is a way to check whether two sets of rows differ, such as training data and the data that a model will be used on. A classifier is trained to tell them apart. If it beats guessing on rows it wasn't trained on, they differ, and the columns that it relies on show where."
 section = "train-rows-against-later-rows"
 example = "tell-train-from-later"
 
@@ -717,7 +717,7 @@ example = "tell-train-from-later"
 id = "search-space"
 term = "search space"
 context = "model-evaluation"
-definition = "The set of ranges that a search draws from is its search space."
+definition = "A search space is everything that a tuning run may try for a model: which settings it may change, and the range or list of values allowed for each, such as a learning rate between 0.02 and 0.3."
 section = "settings-that-matter"
 
 [concepts.relations]
@@ -727,7 +727,7 @@ prerequisite-of = ["model-evaluation/random-search", "model-evaluation/tpe"]
 id = "random-search"
 term = "random search"
 context = "model-evaluation"
-definition = "A random search draws each setting at random from the search space, so each trial tests a new value of every setting."
+definition = "Random search is a way to choose a model's settings: try combinations drawn at random from the allowed ranges and keep the one that scores best. With several numeric settings, it tests more different values of each than a grid with the same number of trials."
 section = "random-search-same-budget"
 example = "random-budgets"
 
@@ -736,7 +736,7 @@ id = "tpe"
 term = "TPE"
 context = "model-evaluation"
 aliases = ["Bayesian optimisation (TPE)"]
-definition = "TPE, a kind of Bayesian optimisation, proposes each next setting from a model of which settings have scored well so far."
+definition = "TPE, short for tree-structured Parzen estimator, is a way to choose a model's settings by learning from the ones already tried. It works out how the settings that scored well differ from the rest, and next tries some that resemble them. It is a kind of Bayesian optimisation."
 section = "bayesian-search-with-tpe"
 example = "tpe-budgets"
 
@@ -748,7 +748,7 @@ implemented-by = ["optuna"]
 id = "winners-curse"
 term = "winner's curse"
 context = "model-evaluation"
-definition = "The winner's curse is the amount by which the best score in a search overstates the chosen setting's score on new calls."
+definition = "The winner's curse is the tendency of the best of many measured results to look better than it is, because the one that came out on top was probably also helped by luck. Measured again on new data, it tends to do worse."
 section = "the-best-score-is-optimistic"
 example = "winners-curse"
 
@@ -760,7 +760,7 @@ id = "calibrated"
 term = "calibrated"
 context = "model-evaluation"
 aliases = ["calibration"]
-definition = "A model is calibrated when, among the calls it gives a probability p, the share that subscribe is close to p."
+definition = "A calibrated model is one whose stated probabilities match what happens: of the cases it gives a 70% chance, about 70% turn out true. A model can rank cases well and still be badly calibrated."
 section = "are-the-probabilities-right"
 example = "calibration-by-hand"
 
@@ -773,7 +773,7 @@ prerequisite-of = ["model-evaluation/calibrator"]
 id = "calibrator"
 term = "calibrator"
 context = "model-evaluation"
-definition = "A calibrator is a small second step that takes a model's probability and returns a corrected one, and it is fitted on calls that the model did not train on, so that its corrections reflect how the model errs on calls it has not seen."
+definition = "A calibrator is a small second model that takes another model's score or probability and returns a corrected probability, with the aim that events given a 70% chance happen about 70% of the time. It is fitted on data that the first model was not trained on."
 section = "calibrators-on-development"
 example = "calibrators-compared"
 
@@ -785,7 +785,7 @@ id = "sigmoid-method"
 term = "sigmoid method"
 context = "model-evaluation"
 aliases = ["Platt's method", "Platt scaling"]
-definition = "The sigmoid method fits a logistic curve to the scores"
+definition = "The sigmoid method, or Platt scaling, is a way to correct a classifier's probabilities: it fits a logistic curve from the model's scores to how often the outcome happened. With only two parameters, it needs little data."
 section = "calibrators-on-development"
 example = "calibrators-compared"
 applies_to = ["scikit-learn"]
@@ -798,7 +798,7 @@ id = "isotonic-method"
 term = "isotonic method"
 context = "model-evaluation"
 aliases = ["isotonic regression"]
-definition = "The isotonic method fits a step function that never falls."
+definition = "The isotonic method, or isotonic regression, is a way to correct a model's probabilities: it fits a step function that never falls, from the model's scores to how often the outcome happened. It assumes no other shape, so it needs more data than a simple curve."
 section = "calibrators-on-development"
 example = "calibrators-compared"
 applies_to = ["scikit-learn"]
@@ -811,7 +811,7 @@ contrasts-with = ["model-evaluation/sigmoid-method"]
 id = "temperature-scaling"
 term = "temperature scaling"
 context = "model-evaluation"
-definition = "The third method, temperature scaling, divides the model's logit, its log-odds, by one fitted number."
+definition = "Temperature scaling is a way to correct a classifier's overconfident or underconfident probabilities: divide its raw scores by one number, fitted on data kept out of training, before turning them into probabilities. The class it finds likeliest does not change."
 section = "calibrators-on-development"
 example = "calibrators-compared"
 applies_to = ["scikit-learn"]
@@ -824,5 +824,5 @@ contrasts-with = ["model-evaluation/sigmoid-method"]
 id = "expected-value"
 term = "expected value"
 context = "model-evaluation"
-definition = "The expected value of a call is the value of a subscription times its probability, minus the cost of the call."
+definition = "Expected value is the average result of a decision over many repeats: the value of each possible outcome times its probability, added up. For a sales offer, it is the chance of a sale times the profit, minus the cost of the offer."
 section = "expected-value-per-call"

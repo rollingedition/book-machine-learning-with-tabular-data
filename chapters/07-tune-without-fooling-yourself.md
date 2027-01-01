@@ -12,7 +12,7 @@ Tuning lifts boosting on the months that the search scores, and on two months th
 
 ## Settings that matter {#settings-that-matter}
 
-A **hyperparameter** is a setting chosen before fitting, such as the learning rate, that the fit itself does not learn. The boosting model in [chapter 6](#boosting-from-scratch) has five of them that the search moves. Each one changes how the trees add up:
+A **hyperparameter** is a setting of a model that is chosen before training, such as the learning rate or the depth of a decision tree, and not learned from the data. Trying different values to find good ones is called tuning. Here the boosting model of [chapter 6](#boosting-from-scratch) has five hyperparameters that the search moves. Each one changes how the trees add up:
 
 - The [learning rate](#boosting-from-scratch) sets how far each new tree moves the prediction. A large rate lets each tree move the prediction further, so fewer trees are needed, and a small rate needs more trees for the same movement.
 - The maximum number of leaves caps how many leaves one tree may have, which limits how many splits one tree can make on the columns.
@@ -30,7 +30,7 @@ The book's `make_hgb()` leaves all five at scikit-learn's defaults and reads the
 | `l2_regularization` | 0.001 to 10 | log-uniform |
 | `max_iter` | 50 to 200 | integer |
 
-The set of ranges that a search draws from is its **search space**. A log scale spreads the draws evenly over orders of magnitude, so a learning rate between 0.02 and 0.03 gets as much room as one between 0.2 and 0.3. This is the space that the [random search](#random-search-same-budget) and the Bayesian search, both in later sections, draw from. The grid in the next section is a different space, and the comparison says so.
+A **search space** is everything that a tuning run may try for a model: which settings it may change, and the range or list of values allowed for each, such as a learning rate between 0.02 and 0.3. The table sets out one such space, with five settings and a range for each. A log scale spreads the draws evenly over orders of magnitude, so a learning rate between 0.02 and 0.03 gets as much room as one between 0.2 and 0.3. This is the space that the [random search](#random-search-same-budget) and the Bayesian search, both in later sections, draw from. The grid in the next section is a different space, and the comparison says so.
 
 A search also needs a budget, which is the number of fits it may spend. This one gives each searcher 30 trials. A trial scores one setting on the two **search folds**, May 2009 and June 2009, each trained only on the development calls from the months before it. Two folds per trial means two fits per trial, so 30 trials cost 60 fits for each searcher. The score for a trial is the mean of the two fold ROC AUCs. Each fold is one month, so each fold's ROC AUC is already a within-month score, and the mean weights the two months equally. June has far fewer calls than May, and the mean gives it the same weight anyway. The setting with the best score after the budget is **the winner**.
 
@@ -48,7 +48,7 @@ That flat curve is the thing to remember from the grid. It says that on these tw
 
 ## Random search with the same budget {#random-search-same-budget}
 
-A **random search** draws each setting at random from the search space, so each trial tests a new value of every setting. A grid tests a few values of each setting, and many of its trials repeat a value that matters little. Bergstra and Bengio (2012) argue that random trials use a fixed budget better than trials on a grid for hyperparameter optimisation, in [their paper](https://www.jmlr.org/papers/v13/bergstra12a.html). The book checks the claim only on its own data, with one seed.
+**Random search** is a way to choose a model's settings: try combinations drawn at random from the allowed ranges and keep the one that scores best. With several numeric settings, it tests more different values of each than a grid with the same number of trials. A grid tests a few values of each setting, and many of its trials repeat a value that matters little. Bergstra and Bengio (2012) argue that random trials use a fixed budget better than trials on a grid for hyperparameter optimisation, in [their paper](https://www.jmlr.org/papers/v13/bergstra12a.html). The book checks the claim only on its own data, with one seed.
 
 The random search draws thirty settings from the space in the previous section, with a generator seeded the same way every run, and scores them in the order it drew them. It spends the same sixty fits as the grid.
 
@@ -60,7 +60,7 @@ On this data the random search did not show the advantage that Bergstra and Beng
 
 ## Bayesian search with TPE {#bayesian-search-with-tpe}
 
-The third searcher uses **Bayesian optimisation (TPE)**. TPE, a kind of Bayesian optimisation, proposes each next setting from a model of which settings have scored well so far. A random search or a grid ignores the scores it has already seen. TPE does not: after each trial it looks at which settings scored high and which scored low, and it proposes the next setting where a high score looks more likely. Bergstra and colleagues (2011) describe sequential methods of this kind, built on the expected improvement criterion, in [their paper on hyperparameter algorithms](https://papers.nips.cc/paper/4443-algorithms-for-hyper-parameter-optimization). The book uses the TPE sampler in Optuna, at version {{version:optuna}}.
+The third searcher uses **Bayesian optimisation (TPE)**. TPE, short for tree-structured Parzen estimator, is a way to choose a model's settings by learning from the ones already tried. It works out how the settings that scored well differ from the rest, and next tries some that resemble them. It is a kind of Bayesian optimisation. A random search or a grid ignores the scores it has already seen. Bergstra and colleagues (2011) describe sequential methods of this kind, built on the expected improvement criterion, in [their paper on hyperparameter algorithms](https://papers.nips.cc/paper/4443-algorithms-for-hyper-parameter-optimization). The book uses the TPE sampler in Optuna, at version {{version:optuna}}.
 
 The study is set to ten startup trials and is seeded, so its trial values repeat from run to run in one process. Optuna's [FAQ on reproducible results](https://optuna.readthedocs.io/en/stable/faq.html) says that a fixed seed makes the suggested parameters reproducible, and it recommends running a study sequentially if you want to reproduce its results. The search here runs sequentially, one trial at a time, in one process. The objective must be deterministic too, as the FAQ also warns, and here it is: `make_hgb()` fixes its random state and turns early stopping off, so the same setting always gets the same score. With a fixed seed, a sequential run and a deterministic objective, the trial values repeat.
 
@@ -72,7 +72,7 @@ After sixty fits the three lines read {{out:tpe-budgets:TPE, best of 30 settings
 
 ## The best score is optimistic {#the-best-score-is-optimistic}
 
-The **winner's curse** is the amount by which the best score in a search overstates the chosen setting's score on new calls. The search picked the winner for scoring well on the search folds, and some of that score is luck on those two months. Cawley and Talbot (2010) show that choosing a model by its fit on the same data, and then reporting its score on that data, biases the score upward. [Their paper](https://www.jmlr.org/papers/v11/cawley10a.html) is the source for the principle. The book takes no size for the bias from it.
+The **winner's curse** is the tendency of the best of many measured results to look better than it is, because the one that came out on top was probably also helped by luck. Measured again on new data, it tends to do worse. In a search, its size is the amount by which the best score overstates the chosen setting's score on new calls. The search picked the winner for scoring well on the search folds, and some of that score is luck on those two months. Cawley and Talbot (2010) show that choosing a model by its fit on the same data, and then reporting its score on that data, biases the score upward. [Their paper](https://www.jmlr.org/papers/v11/cawley10a.html) is the source for the principle. The book takes no size for the bias from it.
 
 The only honest test is calls the search never scored. This chapter has two sets of them. The **unused months** are March and April 2009, two forward folds that the search never scored. The **later calls**, July 2009 to November 2010, are a further set that nothing in the chapter tunes on. The example in this section measures the curse on the unused months, and it reads the later calls once, as this chapter's final claim.
 
