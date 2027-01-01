@@ -12,7 +12,7 @@ Chapter 1 printed a number with nothing beside it. Its model scored {{out:baseli
 
 A score only means something once the prediction behind it is pinned down: what is predicted, for which rows, and at what moment. Each row of the file is one call. The label is whether the client subscribed, and the prediction is made for each call that the team might place.
 
-What matters most is the moment. This book calls it **prediction time**: the moment of prediction is when the team picks whom to call, before the call is placed, and only what is known then may be a feature. A column that is only filled in after the call would let the model read the answer, and its score would promise more than the team will ever get. The list for next month is made from the record that the team holds when it makes the list, so every feature of a call has to come from that record too, and not from the call itself.
+What matters most is the moment. **Prediction time** is the moment when a model is used to make a real prediction. Only information available by then may be a feature, because anything recorded later will be missing when the model is used. Here that moment is when the team picks whom to call, before the call is placed. A column that is only filled in after the call would let the model read the answer while it is being tested, and its score would promise more than the team will ever get. The list for next month is made from the record that the team holds when it makes the list, so every feature of a call has to come from that record too, and not from the call itself.
 
 Four columns carry the baselines in this chapter. Each one is known at a different moment, and that moment sets whether a score built on it is a fair test:
 
@@ -29,7 +29,7 @@ Four columns carry the baselines in this chapter. Each one is known at a differe
 
 ## Start from baselines {#start-from-baselines}
 
-Chapter 1 had [no simpler model to compare with](#rank-calls-what-goes-wrong), so its score could not be read against anything. A **baseline** is a rule or a simple model, scored on the same calls, that a model must beat to be worth its cost.
+Chapter 1 had [no simpler model to compare with](#rank-calls-what-goes-wrong), so its score could not be read against anything. A **baseline** is a simple method, or the system already in use, scored on the same data with the same measure as anything new. The comparison shows whether the new one is worth its cost. Here the baselines are two rules and one simple model, scored on the same calls as chapter 1's model.
 
 Each cheap rule sets a question for the model to answer. Against the constant, the model has to show what it adds to calling clients at random. Against the one-column rule, it has to show what it adds to the outcome of the last campaign, which costs one lookup per call. Against the logistic baseline, it has to show what it adds to a weighted sum of three columns.
 
@@ -58,7 +58,9 @@ ROC AUC and average precision are the two measures that chapter 1 printed.
 
 A ranking becomes a list of calls only once a cut is made, and the calls at the top of the ranking are the ones made. The simplest cut is a threshold on the probability. A call is made when its probability reaches the threshold. Each call then falls into one of four groups, and the counts of those groups make a table of the decisions against the outcomes.
 
-A **confusion matrix** counts the calls in each pairing of what the model decided and what happened. From its four counts come two rates. [Precision](#call-the-top-tenth) is the share of the calls made whose client subscribed. **Recall** is the share of all subscriptions in the scored set that the calls made found.
+A **confusion matrix** is a table of counts that compares two sets of labels for the same items, usually the true class against the predicted one. The diagonal counts agreements, and every other cell counts one kind of disagreement. Here the true class is whether the client subscribed, and the predicted one is whether the call was made.
+
+From the matrix's four counts come two rates. [Precision](#call-the-top-tenth) is the share of the calls made whose client subscribed. **Recall** is the share of all the true cases in a dataset that a model or detector finds. A fraud detector that catches 80 of 100 real frauds has a recall of 80%, however many false alarms it raises. Here the true cases are all the subscriptions in the scored set, and one of them is found when its call is made.
 
 Start with a threshold of 0.5, the first value a reader would try, applied to the [logistic baseline](#start-from-baselines). The example also counts at a threshold of 0.05. That lower value is there only so that the table has calls in it.
 
@@ -85,7 +87,7 @@ A threshold measures one cut of the list. The measure that reads the whole ranki
 
 Pick one subscriber and one other call from the test set at random. A ranking is useful when the subscriber is more likely to score higher than the other call. ROC AUC measures that likelihood over every such pair, so it reads the whole list and not one cut of it.
 
-**ROC AUC** is the chance that a randomly chosen subscriber scores above a randomly chosen non-subscriber, with a tie counting half. [Hanley and McNeil (1982)](https://doi.org/10.1148/radiology.143.1.7063747) describe the area under the ROC curve as that same probability.
+**ROC AUC** is a score for how well a model ranks cases: the chance that a randomly chosen positive case gets a higher score than a randomly chosen negative one, with a tie counting half. At 0.5 the ranking is no better than guessing, and at 1.0 it is perfect. Here the positive cases are the subscribers. [Hanley and McNeil (1982)](https://doi.org/10.1148/radiology.143.1.7063747) describe the area under the ROC curve as that same probability.
 
 To count it, take every pair of one subscribed call and one other call. A pair is right when the subscribed call scores higher, and it counts as half right when the two scores are equal. ROC AUC is the share of all pairs that come out right. Because the count is over pairs, it does not depend on where a cut falls, and it does not depend on the size of the probabilities, only on their order.
 
@@ -97,17 +99,17 @@ The hand versions are functions in `lib/metrics.py`, the book's shared module fo
 
 The test calls hold {{out:auc-by-hand:subscribed calls}} subscribed calls and {{out:auc-by-hand:other calls}} others, so there are {{out:auc-by-hand:pairs (subscribed times other)}} pairs to count. The count runs over the ranks of the calls, not over each pair. It is then checked against scikit-learn's `roc_auc_score` on all four scores. The largest difference between the two is {{out:auc-by-hand:largest difference}} at three decimals, and the code asserts that it is smaller than one billionth. The hand count and the library agree, so the scoreboard's ROC AUC values are the ones a reader would get from the library.
 
-Average precision is the other measure from chapter 1, and it reads the ranking in a different way. **Average precision** goes down the list and, at each subscriber it reaches, takes the share of subscribers among the calls so far, then averages those shares over the subscribers; calls that share a score are reached together.
+The other measure from chapter 1 reads the ranking in a different way. **Average precision** is a score for a ranked list. At each positive case, take the share of positive cases among all the cases down to that point, then average those shares over the positive cases. It is high when the positive cases come first. Here the list is the ranked calls and the positive cases are the subscribers. Calls that share a score are reached together.
 
-That last clause matters for the rule. A constant score reaches every call at once, so its one step has the base rate as its precision, and its average precision is the base rate. The one-column rule has only a few distinct scores, so its subscribers are reached in a few large steps rather than one call at a time.
+That last point matters for the rule. A constant score reaches every call at once, so its one step has the base rate as its precision, and its average precision is the base rate. The one-column rule has only a few distinct scores, so its subscribers are reached in a few large steps rather than one call at a time.
 
 ## Average precision, log loss and the Brier score {#precision-log-loss-brier}
 
 A ranking measure reads only the order of the scores, so it cannot show whether the probabilities are right. Give every call twice the probability another model gives it, and the two rank the calls in the same way, but their log losses and Brier scores differ.
 
-**Log loss** is the mean, over calls, of the negative log of the probability the model gave to what happened. In symbols, each call's loss is `-(y * log(p) + (1 - y) * log(1 - p))`, where `y` is 1 for a subscriber and 0 otherwise and `p` is the probability, and the log loss is its mean over the calls. A call that subscribed and got a low probability costs a great deal, and a call that did not subscribe and got a high one also costs a great deal. A probability of exactly 0 for a subscriber would give an infinite loss, so scikit-learn keeps every probability between machine epsilon and one minus machine epsilon, as its [log loss page](https://scikit-learn.org/1.10/modules/generated/sklearn.metrics.log_loss.html) describes. The hand version clips in the same way, so the two can agree.
+**Log loss** is a score for predicted probabilities: the average of the negative logarithm of the probability that the model gave to what happened. Lower is better, and a confident wrong prediction costs far more than a hesitant one. In symbols, each call's loss is `-(y * log(p) + (1 - y) * log(1 - p))`, where `y` is 1 for a subscriber and 0 otherwise and `p` is the probability, and the log loss is its mean over the calls. The costly calls are the ones that subscribed after getting a low probability, and the ones that did not subscribe after getting a high one. A probability of exactly 0 for a subscriber would give an infinite loss, so scikit-learn keeps every probability between machine epsilon and one minus machine epsilon, as its [log loss page](https://scikit-learn.org/1.10/modules/generated/sklearn.metrics.log_loss.html) describes. The hand version clips in the same way, so the two can agree.
 
-The **Brier score** is the mean squared difference between the predicted probability and the outcome, 0 or 1. In symbols, it is the mean of `(p - y) ** 2`, where `p` is the predicted probability and `y` is 0 or 1. For a perfect forecast it is 0, and for the worst possible forecast it is 1. Chapter 8 uses both to test [whether a model's probabilities are right](#are-the-probabilities-right).
+The **Brier score** is a score for predicted probabilities: the average squared difference between each probability and what happened, counted as 1 if the event occurred and 0 if not. It runs from 0 for a perfect forecast to 1 for the worst possible one. In symbols, it is the mean of `(p - y) ** 2`, where `p` is the predicted probability and `y` is 0 or 1. Chapter 8 uses both to test [whether a model's probabilities are right](#are-the-probabilities-right).
 
 At scikit-learn {{version:scikit-learn}}, the probabilities are passed as `y_proba`. The older name, `y_pred`, was deprecated in version 1.9 and will be removed in version 1.11, so this book passes `y_proba` in every call.
 
@@ -121,7 +123,9 @@ On these calls the logistic baseline has the lower log loss, {{out:loss-by-hand:
 
 The team can make only so many calls, so it needs the subscriptions that the top of its list finds. A score for the whole list says less about that.
 
-A **call budget** is the share of calls the team will make, taken from the top of the ranking. [Chapter 1](#call-the-top-tenth) used the top tenth as an informal budget. **Lift** at a budget is the precision of the calls made divided by the base rate of the same set, so a lift of 2 means that the calls find twice the share of subscribers that a random pick would find.
+In this book, a **call budget** is the number or share of people on a list that a team can phone. When a model ranks the list, the team calls from the top until the budget runs out, so the budget sets the cut-off. This chapter gives each budget as a share of the calls, as [chapter 1](#call-the-top-tenth) did with its informal top tenth.
+
+A budget's calls can then be set against calls made at random. **Lift** measures how much richer in positive cases a model's top picks are than cases chosen at random: the share of positives among the picks divided by the share overall. A lift of 3 means that the picks hold about three times as many positive cases as a random pick of the same size. Here the picks are the calls that the budget makes, so lift at a budget is their precision divided by the base rate of the same set.
 
 [Example: budget-curve](../examples/budget-curve.py)
 
@@ -146,7 +150,7 @@ The logistic baseline ties too, with {{out:budget-curve:top 0.10 logistic baseli
 
 A score on one set of calls is one result, and another set of calls would give another. The score does not show how far it could have moved, so the next step is to put an interval beside it.
 
-A **bootstrap interval** resamples the scored calls with replacement 2,000 times, recomputes the score each time, and keeps the middle 95% of the results. This book uses the bootstrap for model scores in the way that [Evaluating LLM Applications](https://rollingedition.com/evaluating-llm-applications/intervals-and-sample-size#bootstrap-over-items) explains it for scores over items. A resample with no subscribed call, or with no other call, has no ROC AUC, so the code draws it again. The count of resamples stays fixed, and the seed is fixed too, so the same interval comes out on every run.
+A **bootstrap interval** is a confidence interval found by resampling: draw many samples from your own data with replacement, each as large as the original, recompute the score on each, and keep the middle 95%. It shows how much a score could move by chance. Here the data is the scored calls, and the score is recomputed on 2,000 resamples of them. This book uses the bootstrap for model scores in the way that [Evaluating LLM Applications](https://rollingedition.com/evaluating-llm-applications/intervals-and-sample-size#bootstrap-over-items) explains it for scores over items. A resample with no subscribed call, or with no other call, has no ROC AUC, so the code draws it again. The count of resamples stays fixed, and the seed is fixed too, so the same interval comes out on every run.
 
 Think of the test calls as a sample of calls like the ones in these four months. Drawing them again with replacement, as often as the bootstrap needs, shows how far the score moves when the same kinds of calls turn up in different proportions.
 
@@ -158,9 +162,9 @@ The model in chapter 1 has a ROC AUC of {{out:score-with-interval:chapter 1 mode
 
 ## Compare on the same calls {#compare-on-the-same-calls}
 
-Two separate intervals that meet, like the two in [the last section](#a-score-with-an-interval), do not settle whether two models differ. Each interval carries the spread of its own score. Both models face the same calls, so the hard calls are shared between them.
+Two separate intervals that meet, like the two in [the last section](#a-score-with-an-interval), do not settle whether two models differ. Each interval carries the spread of its own score, and ignores that both models face the same calls.
 
-A **paired comparison** scores two models on the same resampled calls and takes their difference within each resample, so the interval is for the difference itself. The calls that are hard for both cancel only as far as the two models' scores rise and fall together across resamples. ROC AUC has no value for a single call, so the pairing happens per resample: each resample scores both models on the same resampled calls, and the difference is taken inside that resample. [Evaluating LLM Applications](https://rollingedition.com/evaluating-llm-applications/intervals-and-sample-size#paired-comparisons) sets out the same comparison for its scores over items, and this book uses it for model scores.
+A **paired comparison** scores two systems on the same items and works on the difference for each item, or for each random sample of the items, not on two separate scores. Both face the same items, the hard ones included, so a real difference between them is easier to see. Here the items are calls. ROC AUC has no value for a single call, so the pairing happens per resample: each resample scores both models on the same resampled calls, and the difference is taken inside that resample, so the interval is for the difference itself. The calls that are hard for both cancel only as far as the two models' scores rise and fall together across resamples. [Evaluating LLM Applications](https://rollingedition.com/evaluating-llm-applications/intervals-and-sample-size#paired-comparisons) sets out the same comparison for its scores over items, and this book uses it for model scores.
 
 [Example: paired-against-baseline](../examples/paired-against-baseline.py)
 
